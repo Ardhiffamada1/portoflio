@@ -3,6 +3,10 @@
     {
       "source": "/studio-amp",
       "destination": "/index.html"
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/index.html"
     }
   ]
 }

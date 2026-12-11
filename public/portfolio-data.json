@@ -1,169 +1,103 @@
 {
-  "EN": {
-    "experience": [
-      {
-        "period": "Jan 2025 — Jun 2026",
-        "role": "Freelance Full-Stack Developer",
-        "company": "Independent / Project-Based",
-        "points": [
-          "Architected and deployed custom business applications including CariClipper and industrial inventory systems.",
-          "Developed Python-based automation and data processing modules to streamline digital workflows.",
-          "Managed end-to-end project lifecycles from database design to cloud deployment (Vercel/cPanel)."
-        ]
-      },
-      {
-        "period": "Jan 2024 — Jan 2025",
-        "role": "Full-Stack Developer",
-        "company": "PT. Indonesia Development Corner",
-        "points": [
-          "Developed and maintained responsive web applications using Next.js and Laravel.",
-          "Utilized Docker and MySQL backend stacks for lightweight, containerized deployment environments.",
-          "Applied clean MVC architecture and collaborated in Agile/Scrum workflows using Trello."
-        ]
-      },
-      {
-        "period": "Oct 2023 — Jan 2024",
-        "role": "IT Assistant",
-        "company": "Hotel Mercure Pangkalan Bun",
-        "points": [
-          "Troubleshot network infrastructure with Head of IT and executed daily server data backups.",
-          "Monitored server room operations ensuring optimal conditions and maximum network uptime."
-        ]
-      },
-      {
-        "period": "Mar 2023 — Jul 2023",
-        "role": "Frontend Developer & UI/UX Intern",
-        "company": "Center of Excellence (COE) UDINUS",
-        "points": [
-          "Built centralized e-commerce platform infrastructure empowering local MSMEs in Central Java.",
-          "Translated high-fidelity Figma mockups into dynamic React.js code using Ant Design components."
-        ]
-      }
-    ],
-    "projects": [
-      {
-        "id": "wms-system",
-        "title": "Warehouse Management System (WMS)",
-        "category": "Enterprise System",
-        "year": "2026",
-        "description": "Manufacturing/corporate warehouse system for stock logging, inventory transfer flows, real-time transaction monitoring, and automated stock reporting.",
-        "techStack": [
-          "Laravel",
-          "MySQL",
-          "React",
-          "Tailwind CSS",
-          "MVC Architecture"
-        ],
-        "architecture": "Modular MVC Backend with relational inventory ledger & role-based access control",
-        "highlights": [
-          "Multi-location stock mutation tracking & audit trails",
-          "Real-time low-stock threshold alerts and automated batch reporting",
-          "Role-based permissions for warehouse operators, supervisors, and auditors"
-        ],
-        "metrics": "Real-Time Stock Ledger",
-        "github": "https://github.com/Ardhiffamada1/WMS",
-        "demo": "https://wms-zeta-mauve.vercel.app/"
-      },
-      {
-        "id": "cariclipper",
-        "title": "CariClipper Service Platform",
-        "category": "Digital Directory Platform",
-        "year": "2025",
-        "description": "Web-based directory and booking platform connecting users with nearby digital service providers intuitively.",
-        "techStack": ["Next.js", "React", "Node.js", "Tailwind CSS", "Vercel"],
-        "architecture": "Server-Side Rendered (SSR) Next.js App Router with dynamic location filtering",
-        "highlights": [
-          "Fast search and multi-parameter filtering by location, rating, and service type",
-          "SEO-optimized dynamic vendor profiles with instant booking flow",
-          "Mobile-first responsive interface deployed on Vercel Edge network"
-        ],
-        "metrics": "Production Live Platform",
-        "github": null,
-        "demo": "https://www.cariclipper.biz.id/"
-      },
-      {
-        "id": "restaurant-pos",
-        "title": "Restaurant POS System",
-        "category": "Full-Stack Web App",
-        "year": "2024",
-        "description": "Full-stack Point-of-Sale application designed to simplify digital ordering, automated billing, and real-time transaction processing.",
-        "techStack": ["PHP", "Laravel", "MySQL", "Bootstrap", "RESTful API"],
-        "architecture": "Transactional RESTful backend with ACID-compliant order & receipt engine",
-        "highlights": [
-          "Synchronized table ordering, kitchen queue status, and cashier checkout",
-          "Automated tax/discount calculation and printable thermal receipt generation",
-          "Daily, weekly, and monthly revenue analytics dashboard"
-        ],
-        "metrics": "End-to-End POS Flow",
-        "github": "https://github.com/Ardhiffamada1/RestaurantPOS",
-        "demo": null
-      }
-    ]
-  },
   "ID": {
     "experience": [
       {
-        "period": "Jan 2025 — Jun 2026",
-        "role": "Freelance Full-Stack Developer Mandiri",
-        "company": "Proyek Lepas / Independent",
-        "points": [
-          "Merancang dan mengimplementasikan aplikasi bisnis kustom seperti platform CariClipper dan sistem inventarisasi gudang.",
-          "Mengembangkan modul automasi dan pemrosesan data berbasis Python guna mengoptimalkan alur kerja digital klien.",
-          "Mengelola manajemen siklus penuh proyek (end-to-end) mulai dari perancangan basis data hingga deployment ke cloud server (Vercel/cPanel)."
-        ]
-      },
-      {
-        "period": "Jan 2024 — Jan 2025",
+        "period": "Jan 2025 – Sekarang",
         "role": "Full-Stack Developer",
-        "company": "PT. Indonesia Development Corner",
+        "company": "Logicraft",
+        "type": "Independen / Freelance",
+        "location": "Semarang",
+        "link": "https://logicraft-id.com",
+        "linkLabel": "logicraft-id.com",
+        "stack": ["Next.js", "React.js", "TypeScript", "Laravel", "PostgreSQL", "Supabase", "Docker", "Vercel"],
         "points": [
-          "Mengembangkan dan memelihara aplikasi web kustom yang responsif menggunakan Next.js dan Laravel.",
-          "Memanfaatkan stack backend Docker dan MySQL untuk memastikan lingkungan deployment ter-kontainerisasi dan konsisten.",
-          "Menerapkan pola arsitektur MVC yang bersih serta berkolaborasi dalam alur kerja Agile/Scrum menggunakan Trello."
+          "Mengembangkan aplikasi web kustom secara independen sesuai kebutuhan operasional klien, termasuk sistem inventaris gudang dan platform layanan digital.",
+          "Membangun frontend dan backend API secara end-to-end dengan Next.js, React.js, TypeScript, dan Laravel beserta autentikasi yang terstruktur.",
+          "Merancang skema database relasional pada PostgreSQL, MySQL, dan Supabase, serta menangani deployment dan pemeliharaan di Docker, Vercel, dan cPanel."
         ]
       },
       {
-        "period": "Okt 2023 — Jan 2024",
-        "role": "IT Assistant",
-        "company": "Hotel Mercure Pangkalan Bun",
+        "period": "Jan 2024 – Jan 2025",
+        "role": "Full-Stack / Frontend Developer",
+        "company": "PT Indonesia Development Corner",
+        "type": "Full-Time On-Site",
+        "location": "Semarang",
+        "link": "https://maugame.com",
+        "linkLabel": "maugame.com",
+        "stack": ["Next.js", "Tailwind CSS", "Laravel", "PHP", "MySQL", "Docker", "AWS", "CI/CD"],
         "points": [
-          "Troubleshoot infrastruktur jaringan bersama Head of IT dan mengeksekusi pencadangan data harian server.",
-          "Memantau operasional ruang server untuk memastikan uptime jaringan yang maksimal."
+          "Mengembangkan fitur baru dan memelihara aplikasi produksi termasuk Maugame (maugame.com) serta sistem klien memakai Next.js, Tailwind CSS, Laravel REST API, Native PHP, dan MySQL.",
+          "Menangani troubleshooting kendala produksi, perbaikan bug frontend maupun backend, serta optimasi performa di desktop dan mobile.",
+          "Menjaga konsistensi environment development, testing, dan production dengan Docker, AWS, dan CI/CD bersama desainer UI/UX dan tim lintas fungsi dalam sprint Agile/Scrum."
         ]
       },
       {
-        "period": "Mar 2023 — Jul 2023",
-        "role": "Frontend Developer & UI/UX Intern",
-        "company": "Center of Excellence (COE) UDINUS",
+        "period": "Mar 2023 – Jul 2023",
+        "role": "Frontend Developer Intern",
+        "company": "Udinus Center of Excellence",
+        "type": "Magang On-Site",
+        "location": "Semarang",
+        "stack": ["React.js", "Ant Design", "Figma", "Notion", "Scrum"],
         "points": [
-          "Merancang platform e-commerce terpusat untuk memberdayakan UMKM lokal di Jawa Tengah.",
-          "Menerjemahkan mockup Figma high-fidelity menjadi kode React.js dinamis menggunakan komponen Ant Design."
+          "Membangun komponen antarmuka responsif untuk platform e-commerce UMKM Jawa Tengah menggunakan React.js dan Ant Design.",
+          "Mengubah desain Figma menjadi halaman web yang konsisten dan reusable bersama tim pengembang.",
+          "Mengelola pelacakan tugas sprint dan koordinasi lintas tim melalui Notion dalam alur kerja Scrum."
         ]
       }
     ],
     "projects": [
       {
-        "id": "wms-system",
-        "title": "Warehouse Management System (WMS)",
-        "category": "Sistem Korporat",
-        "year": "2026",
-        "description": "Sistem pengelolaan gudang berbasis web tingkat korporat untuk pencatatan stok, pemindahan inventaris, pemantauan transaksi real-time, dan otomatisasi pelaporan.",
+        "id": "jualinaja-pos",
+        "title": "JualinAja POS",
+        "subtitle": "Aplikasi Kasir Cloud Multi-Cabang",
+        "category": "POS Cloud",
+        "year": "2025 – 2026",
+        "tone": "mint",
+        "description": "Aplikasi kasir cloud untuk bisnis retail & F&B banyak cabang. Kasir, layar dapur (KDS), layar pelanggan (CFD), dan order QR langsung sinkron real-time — plus cetak struk Bluetooth, hitung stok otomatis, dan asisten AI.",
         "techStack": [
-          "Laravel",
-          "MySQL",
-          "React",
+          "Next.js",
+          "React.js",
+          "TypeScript",
           "Tailwind CSS",
-          "MVC Architecture"
+          "NestJS",
+          "Prisma ORM",
+          "Supabase",
+          "WebSocket",
+          "JWT",
+          "NVIDIA NIM AI",
+          "Bluetooth ESC/POS"
         ],
-        "architecture": "Backend MVC Modular dengan pencatatan buku besar inventaris relasional & otorisasi berbasis peran (RBAC)",
         "highlights": [
-          "Pelacakan mutasi stok multi-lokasi beserta rekam jejak audit (audit trail)",
-          "Peringatan otomatis stok menipis secara real-time dan ekspor laporan berkala",
-          "Manajemen hak akses untuk operator gudang, supervisor, dan auditor"
+          "Membangun web POS cloud multi-cabang untuk retail dan F&B dengan Next.js, TypeScript, NestJS, Prisma ORM, dan Supabase.",
+          "Menghubungkan kasir, dapur (KDS), layar pelanggan (CFD), order mandiri QR, dan cetak struk Bluetooth secara real-time lewat WebSocket.",
+          "Membuat hitung stok otomatis (BOM & Moving WAC), laporan laba cabang, serta asisten bisnis berbasis NVIDIA NIM AI."
         ],
-        "metrics": "Real-Time Stock Ledger",
-        "github": "https://github.com/Ardhiffamada1/WMS",
-        "demo": "https://wms-zeta-mauve.vercel.app/"
+        "github": null,
+        "demo": "https://jualinajapos.web.id",
+        "demoLabel": "jualinajapos.web.id"
+      },
+      {
+        "id": "nusava",
+        "title": "Nusava",
+        "subtitle": "Marketplace Oleh-Oleh Daerah Indonesia",
+        "category": "E-Commerce",
+        "year": "2025",
+        "tone": "apricot",
+        "description": "Marketplace oleh-oleh khas daerah Indonesia untuk produk kuliner dan kerajinan lokal. Frontend dan backend saya susun dalam satu TypeScript monorepo supaya tipe datanya tetap seragam.",
+        "techStack": [
+          "TypeScript",
+          "Full-Stack Monorepo",
+          "Next.js",
+          "Node.js",
+          "PostgreSQL",
+          "Tailwind CSS"
+        ],
+        "highlights": [
+          "Membangun marketplace siap pakai yang menghubungkan pembeli langsung dengan produsen kuliner dan kerajinan daerah.",
+          "Menyatukan frontend dan backend dalam satu TypeScript monorepo agar pengembangan antar modul lebih rapi."
+        ],
+        "github": null,
+        "demo": null
       },
       {
         "id": "Nusava",
@@ -184,37 +118,175 @@
       },
       {
         "id": "cariclipper",
-        "title": "CariClipper Service Platform",
-        "category": "Platform Direktori Digital",
+        "title": "CariClipper",
+        "subtitle": "Marketplace Kreator & Video Clipper",
+        "category": "Marketplace",
         "year": "2025",
-        "description": "Platform direktori dan pemesanan layanan digital berbasis web yang menghubungkan pengguna dengan penyedia jasa terdekat secara intuitif.",
-        "techStack": ["Next.js", "React", "Node.js", "Tailwind CSS", "Vercel"],
-        "architecture": "Next.js App Router dengan Server-Side Rendering (SSR) & pemfilteran lokasi dinamis",
+        "tone": "mist",
+        "description": "Web yang mempertemukan content creator dengan video clipper. Kreator bisa cari clipper sesuai gaya konten, cek profilnya, lalu langsung pesan lewat desktop maupun HP.",
+        "techStack": ["Next.js", "Tailwind CSS", "Supabase"],
         "highlights": [
-          "Pencarian instan dan filter multi-parameter berdasarkan lokasi, rating, serta jenis layanan",
-          "Halaman profil mitra yang teroptimasi SEO dengan alur reservasi cepat",
-          "Antarmuka responsif mobile-first yang di-deploy pada jaringan Vercel Edge"
+          "Membangun marketplace responsif untuk mempertemukan content creator dan video clipper dengan Next.js, Tailwind CSS, dan Supabase.",
+          "Membuat fitur cari & filter kategori layanan, halaman profil, dan alur pemesanan yang nyaman di desktop maupun mobile."
         ],
-        "metrics": "Platform Live Produksi",
         "github": null,
-        "demo": "https://www.cariclipper.biz.id/"
+        "demo": "https://cariclipper.biz.id",
+        "demoLabel": "cariclipper.biz.id"
       },
       {
-        "id": "restaurant-pos",
-        "title": "Restaurant POS System",
-        "category": "Aplikasi Web Full-Stack",
-        "year": "2024",
-        "description": "Aplikasi kasir (point-of-sale) full-stack untuk menyederhanakan pemesanan digital, penagihan otomatis, dan pemrosesan transaksi real-time.",
-        "techStack": ["PHP", "Laravel", "MySQL", "Bootstrap", "RESTful API"],
-        "architecture": "Backend RESTful transaksional dengan mesin pemrosesan pesanan & struk yang konsisten",
+        "id": "wms-system",
+        "title": "Warehouse Management System",
+        "subtitle": "Web Stok Gudang (Tugas Akhir)",
+        "category": "Sistem Gudang",
+        "year": "2026",
+        "tone": "cream",
+        "description": "Web pengelola stok gudang untuk Tugas Akhir S1. Membantu tim gudang catat barang masuk, barang keluar, pantau sisa stok, dan cek laporan tanpa spreadsheet manual.",
+        "techStack": ["Laravel", "React.js", "MySQL", "Tailwind CSS", "REST API"],
         "highlights": [
-          "Sinkronisasi pemesanan meja, antrean dapur, hingga pembayaran kasir",
-          "Kalkulasi pajak/diskon otomatis serta pembuatan struk belanja siap cetak",
-          "Dashboard analitik pendapatan harian, mingguan, dan bulanan"
+          "Tugas Akhir S1 Teknik Informatika: web pengelola inventaris pergudangan (WMS).",
+          "Catat mutasi barang masuk dan keluar secara real-time dengan riwayat transaksi yang jelas.",
+          "Dashboard stok dan laporan gudang untuk mengurangi selisih barang."
         ],
-        "metrics": "Alur Kasir End-to-End",
-        "github": "https://github.com/Ardhiffamada1/RestaurantPOS",
+        "github": "https://github.com/Ardhiffamada1/WMS",
+        "demo": "https://wms-zeta-mauve.vercel.app/",
+        "demoLabel": "wms-zeta-mauve.vercel.app"
+      }
+    ]
+  },
+  "EN": {
+    "experience": [
+      {
+        "period": "Jan 2025 – Present",
+        "role": "Full-Stack Developer",
+        "company": "Logicraft",
+        "type": "Independent / Freelance",
+        "location": "Semarang",
+        "link": "https://logicraft-id.com",
+        "linkLabel": "logicraft-id.com",
+        "stack": ["Next.js", "React.js", "TypeScript", "Laravel", "PostgreSQL", "Supabase", "Docker", "Vercel"],
+        "points": [
+          "Independently built custom web applications for client operations, including warehouse inventory systems and digital service platforms.",
+          "Built end-to-end frontend interfaces and backend APIs using Next.js, React.js, TypeScript, and Laravel with structured authentication.",
+          "Designed relational schemas in PostgreSQL, MySQL, and Supabase, and handled production deployments across Docker, Vercel, and cPanel."
+        ]
+      },
+      {
+        "period": "Jan 2024 – Jan 2025",
+        "role": "Full-Stack / Frontend Developer",
+        "company": "PT Indonesia Development Corner",
+        "type": "Full-Time On-Site",
+        "location": "Semarang",
+        "link": "https://maugame.com",
+        "linkLabel": "maugame.com",
+        "stack": ["Next.js", "Tailwind CSS", "Laravel", "PHP", "MySQL", "Docker", "AWS", "CI/CD"],
+        "points": [
+          "Built new features and maintained production web apps including Maugame (maugame.com) and client systems with Next.js, Tailwind CSS, Laravel REST API, Native PHP, and MySQL.",
+          "Handled production troubleshooting, frontend and backend bug fixes, and performance optimization across desktop and mobile.",
+          "Kept development, testing, and production environments consistent with Docker, AWS, and CI/CD alongside UI/UX designers and cross-functional teams in Agile/Scrum sprints."
+        ]
+      },
+      {
+        "period": "Mar 2023 – Jul 2023",
+        "role": "Frontend Developer Intern",
+        "company": "Udinus Center of Excellence",
+        "type": "On-Site Internship",
+        "location": "Semarang",
+        "stack": ["React.js", "Ant Design", "Figma", "Notion", "Scrum"],
+        "points": [
+          "Built responsive UI components for a Central Java MSME e-commerce platform with React.js and Ant Design.",
+          "Translated Figma designs into consistent, reusable web pages collaboratively with the engineering team.",
+          "Tracked sprint tasks and cross-team coordination via Notion in a Scrum workflow."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "jualinaja-pos",
+        "title": "JualinAja POS",
+        "subtitle": "Multi-Branch Cloud POS",
+        "category": "Cloud POS",
+        "year": "2025 – 2026",
+        "tone": "mint",
+        "description": "Cloud POS for multi-branch retail and F&B. Cashier orders, kitchen screens (KDS), customer displays (CFD), and QR orders stay in sync live — with Bluetooth receipt printing, automatic stock tracking, and an AI assistant.",
+        "techStack": [
+          "Next.js",
+          "React.js",
+          "TypeScript",
+          "Tailwind CSS",
+          "NestJS",
+          "Prisma ORM",
+          "Supabase",
+          "WebSocket",
+          "JWT",
+          "NVIDIA NIM AI",
+          "Bluetooth ESC/POS"
+        ],
+        "highlights": [
+          "Built a multi-branch cloud POS for retail and F&B with Next.js, TypeScript, NestJS, Prisma ORM, and Supabase.",
+          "Connected cashier terminals, kitchen display (KDS), customer display (CFD), QR self-order, and Bluetooth printing in real time via WebSocket.",
+          "Added automatic stock and cost tracking (BOM & Moving WAC), branch profit reports, and an NVIDIA NIM AI assistant."
+        ],
+        "github": null,
+        "demo": "https://jualinajapos.web.id",
+        "demoLabel": "jualinajapos.web.id"
+      },
+      {
+        "id": "nusava",
+        "title": "Nusava",
+        "subtitle": "Indonesian Regional Souvenir Marketplace",
+        "category": "E-Commerce",
+        "year": "2025",
+        "tone": "apricot",
+        "description": "Marketplace for Indonesian regional food and local crafts. Frontend and backend live in one TypeScript monorepo so data stays consistent everywhere.",
+        "techStack": [
+          "TypeScript",
+          "Full-Stack Monorepo",
+          "Next.js",
+          "Node.js",
+          "PostgreSQL",
+          "Tailwind CSS"
+        ],
+        "highlights": [
+          "Built a ready-to-use marketplace connecting buyers directly with regional food and craft producers.",
+          "Kept frontend and backend inside one TypeScript monorepo so modules stay cleanly typed."
+        ],
+        "github": null,
         "demo": null
+      },
+      {
+        "id": "cariclipper",
+        "title": "CariClipper",
+        "subtitle": "Creator & Video Clipper Marketplace",
+        "category": "Marketplace",
+        "year": "2025",
+        "tone": "mist",
+        "description": "Platform connecting content creators with video clippers. Creators can browse clippers by video style, check profiles, and book directly on desktop or mobile.",
+        "techStack": ["Next.js", "Tailwind CSS", "Supabase"],
+        "highlights": [
+          "Built a responsive marketplace matching content creators with video clippers using Next.js, Tailwind CSS, and Supabase.",
+          "Added service category filters, clipper profiles, and an easy booking flow across desktop and mobile."
+        ],
+        "github": null,
+        "demo": "https://cariclipper.biz.id",
+        "demoLabel": "cariclipper.biz.id"
+      },
+      {
+        "id": "wms-system",
+        "title": "Warehouse Management System",
+        "subtitle": "Warehouse Stock App (Final Thesis)",
+        "category": "Warehouse System",
+        "year": "2026",
+        "tone": "cream",
+        "description": "Web warehouse stock app built for my undergraduate thesis. Helps warehouse teams track stock-in, stock-out, live balances, and reports without manual spreadsheets.",
+        "techStack": ["Laravel", "React.js", "MySQL", "Tailwind CSS", "REST API"],
+        "highlights": [
+          "Undergraduate Thesis: web-based warehouse inventory management app (WMS).",
+          "Live stock-in and stock-out logging with clear movement history.",
+          "Stock dashboard and warehouse reports to cut down inventory discrepancies."
+        ],
+        "github": "https://github.com/Ardhiffamada1/WMS",
+        "demo": "https://wms-zeta-mauve.vercel.app/",
+        "demoLabel": "wms-zeta-mauve.vercel.app"
       }
     ]
   }

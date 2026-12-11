@@ -1,83 +1,115 @@
-import { GraduationCap, Award } from "lucide-react";
-import { motion } from "framer-motion";
+import { GraduationCap, Award, Languages, BookOpen } from "lucide-react";
 import FadeIn from "./FadeIn";
 
 export default function Education({ t }) {
   return (
     <section
       id="education"
-      className="py-16 sm:py-24 border-t border-border/60"
+      className="py-16 sm:py-24 border-t border-[var(--border-main)]"
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <FadeIn>
-          <div className="mb-12 sm:mb-16">
-            <span className="text-xs uppercase tracking-widest text-muted font-mono">
-              {t.education.tag}
-            </span>
-            <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground mt-2">
+          <div className="mb-10 sm:mb-12">
+            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
               {t.education.title}
             </h2>
           </div>
         </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-          {/* Degree */}
-          <FadeIn delay={0.1}>
-            <motion.div
-              whileHover={{ y: -3 }}
-              className="glass-card h-full p-5 sm:p-6 rounded-sm space-y-3"
-            >
-              <div className="flex items-center gap-2 text-foreground">
-                <GraduationCap size={18} />
-                <span className="text-xs font-mono uppercase tracking-wider">
-                  Degree
-                </span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          {/* Formal Education Card with 3D Graduation Cap */}
+          <FadeIn delay={0.06} className="lg:col-span-7">
+            <div className="tone-mint rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-blue)]">
+                    <span className="w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center">
+                      <GraduationCap size={18} />
+                    </span>
+                    <span>{t.education.eduLabel}</span>
+                  </div>
+                  <span className="text-xs font-semibold text-[var(--brand-blue)]">
+                    {t.education.eduMeta}
+                  </span>
+                </div>
+
+                <div className="space-y-1">
+                  <h3 className="text-xl font-extrabold tracking-tight text-[var(--text-main)]">
+                    {t.education.eduDegree}
+                  </h3>
+                  <p className="text-sm font-semibold text-[var(--text-subtle)]">
+                    {t.education.eduInstitution}
+                  </p>
+                </div>
               </div>
-              <h3 className="text-sm sm:text-base font-medium text-foreground">
-                {t.education.eduDegree}
-              </h3>
-              <p className="text-xs text-subtle font-light">
-                {t.education.eduInstitution}
-              </p>
-              <span className="inline-block text-[11px] font-mono text-muted pt-2">
-                {t.education.eduPeriod}
-              </span>
-            </motion.div>
+
+              {t.education.thesisTitle && (
+                <div className="rounded-2xl bg-[var(--bg-surface)] p-4 border border-[var(--border-main)] space-y-1.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--brand-blue)]">
+                    <BookOpen size={13} />
+                    <span>{t.education.thesisLabel}</span>
+                  </div>
+                  <p className="text-xs sm:text-sm text-[var(--text-main)] leading-relaxed">
+                    {t.education.thesisTitle}
+                  </p>
+                </div>
+              )}
+            </div>
           </FadeIn>
 
-          {/* Certifications */}
-          <FadeIn delay={0.2}>
-            <motion.div
-              whileHover={{ y: -3 }}
-              className="glass-card h-full p-5 sm:p-6 rounded-sm space-y-4"
-            >
-              <div className="flex items-center gap-2 text-foreground">
-                <Award size={18} />
-                <span className="text-xs font-mono uppercase tracking-wider">
-                  {t.education.certTitle}
-                </span>
-              </div>
+          {/* Certification & Languages Cards */}
+          <div className="lg:col-span-5 flex flex-col gap-5">
+            <FadeIn delay={0.12}>
+              <div className="tone-apricot rounded-3xl p-6 space-y-3">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-violet)]">
+                  <span className="w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center">
+                    <Award size={18} />
+                  </span>
+                  <span>{t.education.certLabel}</span>
+                </div>
 
-              <div className="space-y-3">
                 <div>
-                  <h4 className="text-xs font-medium text-foreground">
-                    {t.education.certBnsp}
-                  </h4>
-                  <p className="text-[11px] text-muted font-light">
-                    {t.education.certBnspDesc}
+                  <h3 className="text-base font-extrabold text-[var(--text-main)]">
+                    {t.education.certTitle}
+                  </h3>
+                  <p className="text-xs font-medium text-[var(--text-subtle)] mt-0.5">
+                    {t.education.certIssuer}
                   </p>
                 </div>
-                <div className="border-t border-border/40 pt-2">
-                  <h4 className="text-xs font-medium text-foreground">
-                    {t.education.certDicoding}
-                  </h4>
-                  <p className="text-[11px] text-muted font-light">
-                    {t.education.certDicodingDesc}
-                  </p>
+
+                <p className="text-xs sm:text-[13px] text-[var(--text-subtle)] leading-relaxed">
+                  {t.education.certDesc}
+                </p>
+              </div>
+            </FadeIn>
+
+            <FadeIn delay={0.16}>
+              <div className="tone-mist rounded-3xl p-6 space-y-3.5">
+                <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-blue)] dark:text-[#38BDF8]">
+                  <span className="w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center">
+                    <Languages size={18} />
+                  </span>
+                  <span>{t.education.langLabel}</span>
+                </div>
+
+                <div className="space-y-2">
+                  {(t.education.languages || []).map((langItem, idx) => (
+                    <div
+                      key={idx}
+                      className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] px-3.5 py-2.5"
+                    >
+                      <span className="block text-sm font-bold text-[var(--text-main)]">
+                        {langItem.name}
+                      </span>
+                      <span className="text-xs text-[var(--text-subtle)]">
+                        {langItem.level}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </div>
-            </motion.div>
-          </FadeIn>
+            </FadeIn>
+          </div>
         </div>
       </div>
     </section>

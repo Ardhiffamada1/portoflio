@@ -1,6 +1,6 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-/* 1. Deklarasi Theme untuk Tailwind v4 */
 @theme {
   --color-background: var(--bg-main);
   --color-surface: var(--bg-surface);
@@ -10,70 +10,156 @@
   --color-foreground: var(--text-main);
   --color-subtle: var(--text-subtle);
   --color-muted: var(--text-muted);
-  --color-accent: var(--accent-color);
-  --color-accent-light: var(--accent-light);
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-accent: var(--brand-blue);
+  --color-accent-light: var(--brand-violet);
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* 2. Variable Warna Monochrome Pitch-Black + Glass (Default Dark) */
+/* =========================================================
+   LIGHT MODE — Consistent Pure White + Soft Sage & Charcoal (No Blue, No Orange)
+   ========================================================= */
 :root {
-  --bg-main: #000000;
-  --bg-surface: rgba(18, 18, 18, 0.58);
-  --bg-surface-hover: rgba(32, 32, 32, 0.72);
-  --border-main: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(255, 255, 255, 0.32);
-  --text-main: #ffffff;
-  --text-subtle: #b3b3b3;
-  --text-muted: #737373;
-  --accent-color: #ffffff;
-  --accent-light: #e5e5e5;
-  --spotlight-rgba: rgba(255, 255, 255, 0.09);
-  --glass-highlight: rgba(255, 255, 255, 0.06);
+  --bg-main: #ffffff;
+  --bg-band: #ffffff;
+  --bg-band-strong: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f7f8f7;
+  --bg-elevated: #f5f6f5;
+
+  --border-main: #e7e9e7;
+  --border-hover: #cfd4d0;
+
+  --text-main: #181b1a;
+  --text-subtle: #555c59;
+  --text-muted: #848c89;
+
+  /* Restored Calm Soft Sage & Muted Charcoal (Zero Blue, Zero Orange) */
+  --brand-blue: #2f6657;
+  --brand-blue-hover: #245245;
+  --brand-blue-soft: #edf5f0;
+  --brand-violet: #4a5552;
+  --brand-violet-hover: #38413f;
+  --brand-coral: var(--brand-violet);
+  --brand-coral-hover: var(--brand-violet-hover);
+
+  /* Compatibility aliases */
+  --brand-sage: var(--brand-blue);
+  --brand-sage-hover: var(--brand-blue-hover);
+  --brand-apricot: var(--brand-violet);
+  --brand-apricot-hover: var(--brand-violet-hover);
+  --bar-cream: #f4f6f4;
+  --bar-cream-border: #e4e8e5;
+
+  /* Four Clean Soft Neutral/Sage Pastel Surfaces (Zero Blue, Zero Orange) */
+  --tone-mint-bg: #edf5f0;
+  --tone-mint-border: #dcebe2;
+  --tone-apricot-bg: #f4f5f4;
+  --tone-apricot-border: #e4e6e4;
+  --tone-mist-bg: #f2f4f3;
+  --tone-mist-border: #e1e6e4;
+  --tone-cream-bg: #f6f6f2;
+  --tone-cream-border: #e7e7e0;
+
+  --accent-color: var(--brand-blue);
+  --accent-light: var(--brand-violet);
 }
 
-/* 3. Variable Warna Monochrome Light + Glass */
-html.light {
-  --bg-main: #f7f7f7;
-  --bg-surface: rgba(255, 255, 255, 0.68);
-  --bg-surface-hover: rgba(242, 242, 242, 0.85);
-  --border-main: rgba(0, 0, 0, 0.12);
-  --border-hover: rgba(0, 0, 0, 0.35);
-  --text-main: #000000;
-  --text-subtle: #404040;
-  --text-muted: #737373;
-  --accent-color: #000000;
-  --accent-light: #1f1f1f;
-  --spotlight-rgba: rgba(0, 0, 0, 0.07);
-  --glass-highlight: rgba(255, 255, 255, 0.8);
+/* =========================================================
+   DARK MODE — Pure Neutral Obsidian/Graphite (No Slate, No Green, No Orange)
+   ========================================================= */
+html.dark {
+  --bg-main: #0a0a0b;
+  --bg-band: #0a0a0b;
+  --bg-band-strong: #0a0a0b;
+  --bg-surface: #131316;
+  --bg-surface-hover: #1a1a1f;
+  --bg-elevated: #18181c;
+
+  --border-main: #25252b;
+  --border-hover: #383842;
+
+  --text-main: #f4f4f6;
+  --text-subtle: #a4a4b0;
+  --text-muted: #71717d;
+
+  /* Crisp Blue & Indigo Accents */
+  --brand-blue: #60a5fa;
+  --brand-blue-hover: #93c5fd;
+  --brand-blue-soft: #172033;
+  --brand-violet: #818cf8;
+  --brand-violet-hover: #a5b4fc;
+  --brand-coral: var(--brand-violet);
+  --brand-coral-hover: var(--brand-violet-hover);
+
+  /* Compatibility aliases */
+  --brand-sage: var(--brand-blue);
+  --brand-sage-hover: var(--brand-blue-hover);
+  --brand-apricot: var(--brand-violet);
+  --brand-apricot-hover: var(--brand-violet-hover);
+  --bar-cream: #131316;
+  --bar-cream-border: #25252b;
+
+  /* Pure Neutral Dark Card Surfaces (No Slate) */
+  --tone-mint-bg: #131419;
+  --tone-mint-border: #252836;
+  --tone-apricot-bg: #15141a;
+  --tone-apricot-border: #292638;
+  --tone-mist-bg: #121518;
+  --tone-mist-border: #232a32;
+  --tone-cream-bg: #141417;
+  --tone-cream-border: #26262c;
+
+  --accent-color: var(--brand-blue);
+  --accent-light: var(--brand-violet);
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-/* 4. Global Body Style & Smooth Transition */
 body {
   background-color: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-sans);
   transition:
-    background-color 0.35s ease,
-    color 0.35s ease;
+    background-color 0.25s ease,
+    color 0.25s ease;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Reusable Monochrome Glass Card */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.editorial-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-main);
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s ease;
+}
+
+.editorial-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 12px 28px -18px rgba(20, 22, 26, 0.14);
+}
+
+html.dark .editorial-card:hover {
+  box-shadow: 0 14px 32px -18px rgba(0, 0, 0, 0.65);
+}
+
+/* AdminStudio compatibility */
 .glass-card {
   background-color: var(--bg-surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-main);
-  box-shadow: inset 0 1px 0 0 var(--glass-highlight);
   transition:
-    background-color 0.25s ease,
-    border-color 0.25s ease,
-    transform 0.25s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease;
 }
 
 .glass-card:hover {
@@ -81,17 +167,33 @@ body {
   border-color: var(--border-hover);
 }
 
-/* Custom Scrollbar */
+.tone-mint {
+  background-color: var(--tone-mint-bg);
+  border: 1px solid var(--tone-mint-border);
+}
+
+.tone-apricot {
+  background-color: var(--tone-apricot-bg);
+  border: 1px solid var(--tone-apricot-border);
+}
+
+.tone-mist {
+  background-color: var(--tone-mist-bg);
+  border: 1px solid var(--tone-mist-border);
+}
+
+.tone-cream {
+  background-color: var(--tone-cream-bg);
+  border: 1px solid var(--tone-cream-border);
+}
+
 ::-webkit-scrollbar {
-  width: 5px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-main);
-  border-radius: 2px;
-}
-::-webkit-scrollbar-thumb:hover {
   background: var(--border-hover);
+  border-radius: 999px;
 }
