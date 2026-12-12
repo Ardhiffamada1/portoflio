@@ -16,6 +16,7 @@ import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
 import AdminStudio from "./components/AdminStudio";
 import ProjectDetailPage from "./components/ProjectDetailPage";
+import NotFoundPage from "./components/NotFoundPage";
 
 const STORAGE_KEY = "portfolio_json_preview_v7";
 
@@ -120,6 +121,7 @@ export default function App() {
     }
   };
 
+  const isHomeRoute = pathname === "/";
   const isStudioRoute = pathname === "/studio-amp";
   const projectMatch = pathname.match(/^\/projects\/([^/]+)$/);
   const activeProjectId = projectMatch ? decodeURIComponent(projectMatch[1]) : null;
@@ -226,15 +228,18 @@ export default function App() {
   };
 
   const activeProject = activeProjectId
-    ? t.projects.items.find((p) => p.id === activeProjectId) ||
-      t.projects.items[0]
+    ? t.projects.items.find((p) => p.id === activeProjectId) || null
     : null;
+
+  const isNotFound = !isHomeRoute && !isStudioRoute && !activeProject;
 
   const routeKey = isStudioRoute
     ? "studio"
     : activeProject
       ? `project-${activeProject.id}`
-      : "home";
+      : isNotFound
+        ? "not-found"
+        : "home";
 
   return (
     <AnimatePresence mode="wait">
@@ -271,6 +276,25 @@ export default function App() {
             setTheme={setTheme}
             onBack={() => navigatePath("/", { scrollToSection: "#projects" })}
             onSelectProject={(id) => navigatePath(`/projects/${id}`)}
+          />
+        </motion.div>
+      ) : isNotFound ? (
+        <motion.div
+          key={routeKey}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <NotFoundPage
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            setTheme={setTheme}
+            onGoHome={() => navigatePath("/")}
+            onGoProjects={() =>
+              navigatePath("/", { scrollToSection: "#projects" })
+            }
           />
         </motion.div>
       ) : (

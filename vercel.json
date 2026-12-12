@@ -1,11 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/studio-amp",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/projects/:path*",
+      "source": "/(.*)",
       "destination": "/index.html"
     }
   ]
