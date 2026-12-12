@@ -10,7 +10,7 @@ export default function Experience({ t }) {
       className="py-18 sm:py-24 border-t border-[var(--border-main)]"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-8 md:space-y-10">
-        <FadeIn>
+        <FadeIn variant="clip">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-end">
             <div className="md:col-span-5">
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
@@ -33,7 +33,11 @@ export default function Experience({ t }) {
             const tone = TONE_STRIP[index % TONE_STRIP.length];
 
             return (
-              <FadeIn key={`${exp.company}-${index}`} delay={index * 0.05}>
+              <FadeIn
+                key={`${exp.company}-${index}`}
+                delay={index * 0.06}
+                variant="slideRight"
+              >
                 <article className="rounded-3xl overflow-hidden border border-[var(--border-main)] bg-[var(--bg-surface)] shadow-2xs md:rounded-none md:overflow-visible md:border-0 md:bg-transparent md:shadow-none md:py-8 lg:py-9 md:grid md:grid-cols-12 md:gap-8 group">
                   {/* Mobile Card Header */}
                   <div

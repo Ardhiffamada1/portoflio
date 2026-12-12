@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Mail, Check, Copy, ArrowUpRight, Globe, Send } from "lucide-react";
 import FadeIn from "./FadeIn";
 import TechLogo from "./TechLogo";
+import Tilt3D from "./Tilt3D";
 
 export default function Contact({ t, onNotify }) {
   const [copied, setCopied] = useState(false);
@@ -40,14 +41,26 @@ export default function Contact({ t, onNotify }) {
         <div className="rounded-[32px] bg-[var(--bar-cream)] border border-[var(--bar-cream-border)] p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             {/* Left Direct Contact (Privacy-Safe: Email, LinkedIn, GitHub, Website) */}
-            <FadeIn className="lg:col-span-7 space-y-6">
-              <div className="space-y-2.5">
-                <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[var(--text-main)]">
-                  {t.contact.title}
-                </h2>
-                <p className="text-sm sm:text-[15.5px] text-[var(--text-subtle)] leading-relaxed max-w-xl">
-                  {t.contact.description}
-                </p>
+            <FadeIn variant="slideRight" className="lg:col-span-7 space-y-6">
+              <div className="flex items-start justify-between gap-5">
+                <div className="space-y-2.5 max-w-md">
+                  <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[var(--text-main)]">
+                    {t.contact.title}
+                  </h2>
+                  <p className="text-sm sm:text-[15.5px] text-[var(--text-subtle)] leading-relaxed">
+                    {t.contact.description}
+                  </p>
+                </div>
+
+                <Tilt3D maxTilt={5} className="hidden sm:block w-24 shrink-0">
+                  <div className="rounded-2xl overflow-hidden border border-[var(--border-main)] bg-[var(--bg-surface)] shadow-2xs">
+                    <img
+                      src="/illustrations/contact-connect-3d.jpg"
+                      alt={t.contact.title}
+                      className="w-full aspect-square object-cover block"
+                    />
+                  </div>
+                </Tilt3D>
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
@@ -123,7 +136,7 @@ export default function Contact({ t, onNotify }) {
             </FadeIn>
 
             {/* Right Quick Message Card */}
-            <FadeIn delay={0.1} className="lg:col-span-5">
+            <FadeIn delay={0.08} variant="slideLeft" className="lg:col-span-5">
               <form
                 onSubmit={handleQuickCompose}
                 className="rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-5 sm:p-6 shadow-xs space-y-4"

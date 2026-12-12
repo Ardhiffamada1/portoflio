@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, Sun, Moon, Globe, Check } from "lucide-react";
-import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const BrandMark = () => (
   <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--brand-blue)] text-white dark:text-[#0A0A0B] shadow-2xs shrink-0 transition-colors">
@@ -34,13 +34,6 @@ export default function Navbar({ lang, setLang, theme, setTheme, t }) {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const langMenuRef = useRef(null);
-
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 30,
-    restDelta: 0.001,
-  });
 
   useEffect(() => {
     const handleScroll = () => {
@@ -96,11 +89,6 @@ export default function Navbar({ lang, setLang, theme, setTheme, t }) {
           : "bg-[var(--bg-main)]/85 backdrop-blur-xs border-transparent py-4"
       }`}
     >
-      <motion.div
-        style={{ scaleX }}
-        className="fixed top-0 left-0 right-0 h-[2px] bg-[var(--brand-blue)] origin-left z-50"
-      />
-
       <div className="max-w-5xl mx-auto px-5 sm:px-6 flex items-center justify-between gap-4">
         <a
           href="#"

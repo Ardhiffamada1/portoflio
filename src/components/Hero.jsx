@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,12 +8,20 @@ import {
   Copy,
   Check,
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform } from "framer-motion";
 import FadeIn from "./FadeIn";
 import Tilt3D from "./Tilt3D";
 
 export default function Hero({ t, onNotify }) {
   const [copied, setCopied] = useState(false);
+  const heroRef = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+  const heroArtY = useTransform(scrollYProgress, [0, 1], [0, -24]);
+  const heroArtScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+
   const email = t.contact.email || "ardhiffaperdana@gmail.com";
   const isID = t.nav.projects === "Proyek";
 
@@ -27,7 +35,10 @@ export default function Hero({ t, onNotify }) {
   };
 
   return (
-    <section className="pt-28 sm:pt-36 pb-16 sm:pb-24 max-w-5xl mx-auto px-5 sm:px-6">
+    <section
+      ref={heroRef}
+      className="pt-28 sm:pt-36 pb-16 sm:pb-24 max-w-5xl mx-auto px-5 sm:px-6"
+    >
       <div className="space-y-10 sm:space-y-12">
         {/* Top Row: Editorial Headline + Tactile 3D Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -149,22 +160,24 @@ export default function Hero({ t, onNotify }) {
             </FadeIn>
           </div>
 
-          {/* 3D Tactile Workspace Illustration */}
-          <FadeIn delay={0.12} className="lg:col-span-5">
-            <Tilt3D maxTilt={4.5} className="max-w-sm mx-auto lg:max-w-none">
-              <div className="rounded-[28px] overflow-hidden border border-[var(--bar-cream-border)] bg-[var(--bar-cream)] shadow-sm">
-                <img
-                  src="/illustrations/hero-workspace-3d.jpg"
-                  alt="3D Full-Stack Developer Workspace Illustration"
-                  className="w-full aspect-square object-cover block"
-                />
-              </div>
-            </Tilt3D>
+          {/* 3D Tactile Workspace Illustration with Subtle Scroll Depth */}
+          <FadeIn delay={0.1} variant="pop" className="lg:col-span-5">
+            <motion.div style={{ y: heroArtY, scale: heroArtScale }}>
+              <Tilt3D maxTilt={5.5} className="max-w-sm mx-auto lg:max-w-none">
+                <div className="rounded-[28px] overflow-hidden border border-[var(--bar-cream-border)] bg-[var(--bar-cream)] shadow-sm">
+                  <img
+                    src="/illustrations/hero-workspace-3d.jpg"
+                    alt="3D Full-Stack Developer Workspace Illustration"
+                    className="w-full aspect-square object-cover block"
+                  />
+                </div>
+              </Tilt3D>
+            </motion.div>
           </FadeIn>
         </div>
 
         {/* 3-Slot Profile & Contact CTA Bar with Icons */}
-        <FadeIn delay={0.2}>
+        <FadeIn delay={0.18} variant="pop">
           <div className="rounded-[26px] bg-[var(--bar-cream)] p-3 sm:p-3.5 border border-[var(--bar-cream-border)]">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3 items-stretch">
               {/* Slot 1: Pengalaman */}

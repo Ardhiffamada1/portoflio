@@ -135,7 +135,7 @@ export default function Projects({ t, onOpenProject }) {
       className="py-18 sm:py-24 bg-[var(--bg-band)] border-t border-[var(--border-main)]"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-6">
-        <FadeIn>
+        <FadeIn variant="clip">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-end mb-8 sm:mb-10">
             <div className="md:col-span-5">
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
@@ -152,7 +152,7 @@ export default function Projects({ t, onOpenProject }) {
 
         {/* Row 1: Wide Spotlight Card */}
         {firstProject && (
-          <FadeIn delay={0.04}>
+          <FadeIn delay={0.04} variant="pop">
             <WideProjectCard
               project={firstProject}
               t={t}
@@ -167,7 +167,11 @@ export default function Projects({ t, onOpenProject }) {
             {pairProjects.map((project, index) => {
               const tone = project.tone || (index === 0 ? "apricot" : "mist");
               return (
-                <FadeIn key={project.id} delay={(index + 1) * 0.05}>
+                <FadeIn
+                  key={project.id}
+                  delay={(index + 1) * 0.06}
+                  variant={index % 2 === 0 ? "slideRight" : "slideLeft"}
+                >
                   <motion.article
                     whileHover={{ y: -2 }}
                     transition={{ duration: 0.2 }}
@@ -267,7 +271,7 @@ export default function Projects({ t, onOpenProject }) {
 
         {/* Row 3: Wide Reversed Card */}
         {tailProjects.map((project) => (
-          <FadeIn key={project.id} delay={0.08}>
+          <FadeIn key={project.id} delay={0.06} variant="pop">
             <WideProjectCard
               project={project}
               t={t}

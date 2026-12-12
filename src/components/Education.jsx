@@ -8,7 +8,7 @@ export default function Education({ t }) {
       className="py-16 sm:py-24 border-t border-[var(--border-main)]"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
-        <FadeIn>
+        <FadeIn variant="clip">
           <div className="mb-10 sm:mb-12">
             <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
               {t.education.title}
@@ -17,8 +17,8 @@ export default function Education({ t }) {
         </FadeIn>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Formal Education Card with 3D Graduation Cap */}
-          <FadeIn delay={0.06} className="lg:col-span-7">
+          {/* Formal Education Card */}
+          <FadeIn delay={0.05} variant="slideRight" className="lg:col-span-7">
             <div className="tone-mint rounded-3xl p-6 sm:p-7 h-full flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="flex items-center justify-between gap-3">
@@ -59,7 +59,7 @@ export default function Education({ t }) {
 
           {/* Certification & Languages Cards */}
           <div className="lg:col-span-5 flex flex-col gap-5">
-            <FadeIn delay={0.12}>
+            <FadeIn delay={0.1} variant="slideLeft">
               <div className="tone-apricot rounded-3xl p-6 space-y-3">
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-violet)]">
                   <span className="w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center">
@@ -83,7 +83,7 @@ export default function Education({ t }) {
               </div>
             </FadeIn>
 
-            <FadeIn delay={0.16}>
+            <FadeIn delay={0.16} variant="slideLeft">
               <div className="tone-mist rounded-3xl p-6 space-y-3.5">
                 <div className="inline-flex items-center gap-2 text-xs font-bold text-[var(--brand-blue)] dark:text-[#38BDF8]">
                   <span className="w-9 h-9 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-main)] flex items-center justify-center">

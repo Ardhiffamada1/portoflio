@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import {
   Users,
   Layers,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import FadeIn from "./FadeIn";
 import TechLogo from "./TechLogo";
+import Tilt3D from "./Tilt3D";
 
 const WORKFLOW_ICONS = {
   agile: Users,
@@ -60,14 +62,26 @@ export default function HiringReady({ t }) {
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-14 sm:space-y-16">
         {/* Part 1: How I Work in a Team */}
         <div className="space-y-8">
-          <FadeIn>
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-              <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
-                {hiring.title}
-              </h2>
-              <p className="text-sm text-[var(--text-subtle)] max-w-md leading-relaxed">
-                {hiring.subtitle}
-              </p>
+          <FadeIn variant="clip">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              <div className="space-y-2.5 max-w-xl">
+                <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
+                  {hiring.title}
+                </h2>
+                <p className="text-sm text-[var(--text-subtle)] leading-relaxed">
+                  {hiring.subtitle}
+                </p>
+              </div>
+
+              <Tilt3D maxTilt={5} className="w-24 sm:w-28 shrink-0">
+                <div className="rounded-2xl overflow-hidden border border-[var(--border-main)] bg-[var(--bg-surface)] shadow-2xs">
+                  <img
+                    src="/illustrations/team-collab-3d.jpg"
+                    alt={hiring.title}
+                    className="w-full aspect-square object-cover block"
+                  />
+                </div>
+              </Tilt3D>
             </div>
           </FadeIn>
 
@@ -75,8 +89,12 @@ export default function HiringReady({ t }) {
             {hiring.workflow.map((item, idx) => {
               const Icon = WORKFLOW_ICONS[item.id] || Users;
               return (
-                <FadeIn key={item.id} delay={idx * 0.05}>
-                  <div className="editorial-card rounded-3xl p-5 sm:p-6 h-full space-y-4">
+                <FadeIn key={item.id} delay={idx * 0.06} variant="pop">
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    transition={{ type: "spring", stiffness: 320, damping: 24 }}
+                    className="editorial-card rounded-3xl p-5 sm:p-6 h-full space-y-4"
+                  >
                     <span className="w-10 h-10 rounded-2xl tone-mint flex items-center justify-center text-[var(--brand-blue)]">
                       <Icon size={18} />
                     </span>
@@ -88,7 +106,7 @@ export default function HiringReady({ t }) {
                         {item.desc}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 </FadeIn>
               );
             })}
@@ -96,7 +114,7 @@ export default function HiringReady({ t }) {
         </div>
 
         {/* Part 2: Quick Snapshot for Recruiters (Spacious 2x2 Layout) */}
-        <FadeIn delay={0.1}>
+        <FadeIn delay={0.08} variant="pop">
           <div className="tone-mint rounded-[28px] p-6 sm:p-9 lg:p-10 space-y-7 sm:space-y-8">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 sm:pb-7 border-b border-black/[0.07] dark:border-white/[0.08]">
               <div className="space-y-1.5">
@@ -130,8 +148,10 @@ export default function HiringReady({ t }) {
                 const isAvailabilityCard = idx === 3;
 
                 return (
-                  <div
+                  <motion.div
                     key={info.label}
+                    whileHover={{ y: -2 }}
+                    transition={{ type: "spring", stiffness: 340, damping: 26 }}
                     className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--border-hover)] transition-colors p-5 sm:p-6 flex items-start gap-4 shadow-2xs"
                   >
                     <span
@@ -172,7 +192,7 @@ export default function HiringReady({ t }) {
                         </div>
                       )}
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>

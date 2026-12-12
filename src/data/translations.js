@@ -340,6 +340,61 @@ export const translations = {
         },
       ],
     },
+    engineeringNotes: {
+      title: "Catatan teknis",
+      subtitle:
+        "Beberapa kendala nyata di lapangan yang pernah saya bereskan langsung di kode.",
+      labels: {
+        problem: "Kendala",
+        solution: "Cara bereskan",
+        impact: "Hasil",
+      },
+      cta: "Lihat use case",
+      items: [
+        {
+          id: "realtime-kds",
+          projectId: "jualinaja-pos",
+          projectName: "JualinAja POS",
+          icon: "radio",
+          tone: "mint",
+          title: "Sinkronisasi Kasir & Dapur Real-Time",
+          problem:
+            "Order dari kasir dan QR meja sering telat muncul di dapur jika masih mengandalkan refresh manual.",
+          solution:
+            "Menghubungkan kasir, layar dapur (KDS), dan layar pelanggan lewat WebSocket NestJS per cabang.",
+          impact:
+            "Pesanan langsung masuk ke layar dapur dalam hitungan detik dan mengurangi salah buat saat jam ramai.",
+        },
+        {
+          id: "bom-wac",
+          projectId: "jualinaja-pos",
+          projectName: "JualinAja POS",
+          icon: "calculator",
+          tone: "cream",
+          title: "Hitung Stok & HPP Bahan Otomatis",
+          problem:
+            "Harga beli bahan baku F&B sering berubah, sehingga hitungan margin cabang mudah meleset.",
+          solution:
+            "Menerapkan resep bahan (BOM) dan hitung rata-rata bergerak (Moving WAC) di transaksi database.",
+          impact:
+            "Stok bahan langsung terpotong otomatis tiap transaksi dan laba bersih per menu terbaca akurat.",
+        },
+        {
+          id: "ts-monorepo",
+          projectId: "nusava",
+          projectName: "Nusava",
+          icon: "branch",
+          tone: "mist",
+          title: "Monorepo TypeScript Frontend & Backend",
+          problem:
+            "Perubahan field API sering memicu bug di tampilan saat fitur katalog dan transaksi bertambah.",
+          solution:
+            "Menyatukan frontend Next.js dan backend Node.js dalam satu TypeScript monorepo dengan tipe bersama.",
+          impact:
+            "Perbedaan tipe data langsung terdeteksi saat menulis kode sebelum sempat naik ke produksi.",
+        },
+      ],
+    },
     contact: {
       title: "Kontak",
       description:
@@ -708,6 +763,61 @@ export const translations = {
           label: "Availability",
           value: "Ready to Join",
           sub: "Open for technical screening & interviews",
+        },
+      ],
+    },
+    engineeringNotes: {
+      title: "Engineering notes",
+      subtitle:
+        "A few real problems I ran into while building production apps — and how I solved them.",
+      labels: {
+        problem: "Challenge",
+        solution: "Solution",
+        impact: "Outcome",
+      },
+      cta: "View use case",
+      items: [
+        {
+          id: "realtime-kds",
+          projectId: "jualinaja-pos",
+          projectName: "JualinAja POS",
+          icon: "radio",
+          tone: "mint",
+          title: "Real-Time Cashier & Kitchen Sync",
+          problem:
+            "Cashier and QR orders lagged behind on kitchen screens whenever staff relied on manual reloads.",
+          solution:
+            "Connected cashier terminals, kitchen displays (KDS), and customer screens via branch-scoped NestJS WebSockets.",
+          impact:
+            "Orders land in the kitchen immediately, cutting missed tickets during peak hours.",
+        },
+        {
+          id: "bom-wac",
+          projectId: "jualinaja-pos",
+          projectName: "JualinAja POS",
+          icon: "calculator",
+          tone: "cream",
+          title: "Automated Stock & Cost Tracking",
+          problem:
+            "Fluctuating F&B ingredient prices made manual branch profit tracking error-prone.",
+          solution:
+            "Built recipe-based Bill of Materials (BOM) with Moving Weighted Average Cost (WAC) inside database transactions.",
+          impact:
+            "Raw stock deducts automatically on every sale while keeping menu margins accurate.",
+        },
+        {
+          id: "ts-monorepo",
+          projectId: "nusava",
+          projectName: "Nusava",
+          icon: "branch",
+          tone: "mist",
+          title: "Shared TypeScript Monorepo",
+          problem:
+            "API payload changes kept causing quiet UI breakages as catalog and checkout modules grew.",
+          solution:
+            "Unified the Next.js frontend and Node.js backend inside one TypeScript monorepo with shared types.",
+          impact:
+            "Schema mismatches get caught while coding instead of slipping into production.",
         },
       ],
     },

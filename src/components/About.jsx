@@ -18,7 +18,7 @@ export default function About({ t }) {
       className="py-14 sm:py-20 border-t border-[var(--border-main)]"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-10">
-        <FadeIn>
+        <FadeIn variant="clip">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end">
             <div className="md:col-span-5">
               <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[var(--text-main)]">
@@ -36,7 +36,11 @@ export default function About({ t }) {
         {/* 2 Balanced Art-Directed 3D Discipline Showcases */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {(t.about.showcase || []).map((card, idx) => (
-            <FadeIn key={card.id} delay={idx * 0.08}>
+            <FadeIn
+              key={card.id}
+              delay={idx * 0.08}
+              variant={idx % 2 === 0 ? "slideRight" : "slideLeft"}
+            >
               <div
                 className={`${TONE_CLASS[card.tone] || "tone-mint"} rounded-3xl p-6 sm:p-7 h-full grid grid-cols-1 sm:grid-cols-12 gap-6 items-center transition-colors`}
               >

@@ -170,7 +170,7 @@ export default function Skills({ t }) {
       className="py-16 sm:py-24 border-t border-[var(--border-main)]"
     >
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-8">
-        <FadeIn>
+        <FadeIn variant="clip">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
             <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
               {t.skills.title}
@@ -251,10 +251,10 @@ export default function Skills({ t }) {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeId}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                initial={{ opacity: 0, x: 16 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -12 }}
+                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
                 className={`${activeMeta.tone} rounded-3xl p-6 sm:p-7 h-full space-y-5`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-black/[0.06] dark:border-white/[0.08]">
@@ -267,10 +267,19 @@ export default function Skills({ t }) {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                  {activeMeta.items.map((item) => (
-                    <div
+                  {activeMeta.items.map((item, idx) => (
+                    <motion.div
                       key={item.id}
-                      className="group rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-4 flex items-center gap-3.5 shadow-2xs hover:border-[var(--border-hover)] hover:-translate-y-0.5 transition-all"
+                      initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 280,
+                        damping: 24,
+                        delay: idx * 0.04,
+                      }}
+                      whileHover={{ y: -2 }}
+                      className="group rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-4 flex items-center gap-3.5 shadow-2xs hover:border-[var(--border-hover)] transition-colors"
                     >
                       <span className="w-11 h-11 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-main)] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                         <TechLogo id={item.id} className="w-6 h-6" />
@@ -283,7 +292,7 @@ export default function Skills({ t }) {
                           {isID ? item.noteID : item.noteEN}
                         </p>
                       </div>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </motion.div>

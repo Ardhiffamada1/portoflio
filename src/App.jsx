@@ -10,6 +10,7 @@ import Experience from "./components/Experience";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
 import HiringReady from "./components/HiringReady";
+import EngineeringNotes from "./components/EngineeringNotes";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
@@ -111,7 +112,11 @@ export default function App() {
         if (el) {
           el.scrollIntoView({ behavior: "smooth" });
         }
-      }, 60);
+      }, 300);
+    } else {
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }, 240);
     }
   };
 
@@ -220,110 +225,137 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  if (isStudioRoute) {
-    return (
-      <div className="relative min-h-screen bg-[var(--bg-main)] text-[var(--text-main)]">
-        <AdminStudio
-          portfolioData={portfolioData}
-          onUpdateData={handleUpdatePortfolioData}
-          onResetData={handleResetPortfolioData}
-        />
-      </div>
-    );
-  }
+  const activeProject = activeProjectId
+    ? t.projects.items.find((p) => p.id === activeProjectId) ||
+      t.projects.items[0]
+    : null;
 
-  // Dedicated Project Use-Case Page (/projects/:id)
-  if (activeProjectId) {
-    const activeProject =
-      t.projects.items.find((p) => p.id === activeProjectId) ||
-      t.projects.items[0];
-    if (activeProject) {
-      return (
-        <ProjectDetailPage
-          project={activeProject}
-          allProjects={t.projects.items}
-          t={t}
-          lang={lang}
-          setLang={setLang}
-          theme={theme}
-          setTheme={setTheme}
-          onBack={() => navigatePath("/", { scrollToSection: "#projects" })}
-          onSelectProject={(id) => navigatePath(`/projects/${id}`)}
-        />
-      );
-    }
-  }
+  const routeKey = isStudioRoute
+    ? "studio"
+    : activeProject
+      ? `project-${activeProject.id}`
+      : "home";
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-250">
-      <Navbar
-        lang={lang}
-        setLang={setLang}
-        theme={theme}
-        setTheme={setTheme}
-        t={t}
-      />
+    <AnimatePresence mode="wait">
+      {isStudioRoute ? (
+        <motion.div
+          key={routeKey}
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+          className="relative min-h-screen bg-[var(--bg-main)] text-[var(--text-main)]"
+        >
+          <AdminStudio
+            portfolioData={portfolioData}
+            onUpdateData={handleUpdatePortfolioData}
+            onResetData={handleResetPortfolioData}
+          />
+        </motion.div>
+      ) : activeProject ? (
+        <motion.div
+          key={routeKey}
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.26, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <ProjectDetailPage
+            project={activeProject}
+            allProjects={t.projects.items}
+            t={t}
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            setTheme={setTheme}
+            onBack={() => navigatePath("/", { scrollToSection: "#projects" })}
+            onSelectProject={(id) => navigatePath(`/projects/${id}`)}
+          />
+        </motion.div>
+      ) : (
+        <motion.div
+          key={routeKey}
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+          className="relative min-h-screen bg-[var(--bg-main)] text-[var(--text-main)] transition-colors duration-250"
+        >
+          <Navbar
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            setTheme={setTheme}
+            t={t}
+          />
 
-      {/* Exact order matching Navbar: About -> Projects -> Experience -> Skills -> Education -> Contact */}
-      <main>
-        <Hero t={t} onNotify={showToast} />
-        <About t={t} />
-        <HiringReady t={t} />
-        <Projects
-          t={t}
-          onOpenProject={(id) => navigatePath(`/projects/${id}`)}
-        />
-        <Experience t={t} />
-        <Skills t={t} />
-        <Education t={t} />
-        <Contact t={t} onNotify={showToast} />
-      </main>
+          {/* Exact order matching Navbar: About -> Projects -> Experience -> Skills -> Education -> Contact */}
+          <main>
+            <Hero t={t} onNotify={showToast} />
+            <About t={t} />
+            <HiringReady t={t} />
+            <Projects
+              t={t}
+              onOpenProject={(id) => navigatePath(`/projects/${id}`)}
+            />
+            <EngineeringNotes
+              t={t}
+              onOpenProject={(id) => navigatePath(`/projects/${id}`)}
+            />
+            <Experience t={t} />
+            <Skills t={t} />
+            <Education t={t} />
+            <Contact t={t} onNotify={showToast} />
+          </main>
 
-      <Footer />
+          <Footer />
 
-      <CommandPalette
-        isOpen={cmdOpen}
-        setIsOpen={setCmdOpen}
-        lang={lang}
-        setLang={setLang}
-        theme={theme}
-        setTheme={setTheme}
-        t={t}
-      />
+          <CommandPalette
+            isOpen={cmdOpen}
+            setIsOpen={setCmdOpen}
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            setTheme={setTheme}
+            t={t}
+          />
 
-      {/* Subtle Copy Toast */}
-      <AnimatePresence>
-        {toastMsg && (
-          <motion.div
-            initial={{ opacity: 0, y: 14, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.96 }}
-            transition={{ duration: 0.2 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--text-main)] text-[var(--bg-main)] text-xs font-semibold shadow-lg"
-          >
-            <Check size={14} />
-            <span>{toastMsg}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          {/* Subtle Copy Toast */}
+          <AnimatePresence>
+            {toastMsg && (
+              <motion.div
+                initial={{ opacity: 0, y: 14, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                transition={{ duration: 0.2 }}
+                className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--text-main)] text-[var(--bg-main)] text-xs font-semibold shadow-lg"
+              >
+                <Check size={14} />
+                <span>{toastMsg}</span>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-      <AnimatePresence>
-        {showTopBtn && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 12, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.92 }}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={scrollToTop}
-            aria-label="Kembali ke atas"
-            className="fixed bottom-6 right-6 z-40 p-3 rounded-2xl bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-hover)] text-white dark:text-[#0A0A0B] shadow-md transition-colors cursor-pointer"
-          >
-            <ArrowUp size={16} />
-          </motion.button>
-        )}
-      </AnimatePresence>
-    </div>
+          <AnimatePresence>
+            {showTopBtn && (
+              <motion.button
+                type="button"
+                initial={{ opacity: 0, y: 12, scale: 0.92 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: 12, scale: 0.92 }}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.95 }}
+                onClick={scrollToTop}
+                aria-label="Kembali ke atas"
+                className="fixed bottom-6 right-6 z-40 p-3 rounded-2xl bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-hover)] text-white dark:text-[#0A0A0B] shadow-md transition-colors cursor-pointer"
+              >
+                <ArrowUp size={16} />
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 }
