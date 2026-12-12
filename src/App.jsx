@@ -18,7 +18,7 @@ import AdminStudio from "./components/AdminStudio";
 import ProjectDetailPage from "./components/ProjectDetailPage";
 import NotFoundPage from "./components/NotFoundPage";
 
-const STORAGE_KEY = "portfolio_json_preview_v7";
+const STORAGE_KEY = "portfolio_json_preview_v8";
 
 const getInitialJsonData = () => ({
   EN: {

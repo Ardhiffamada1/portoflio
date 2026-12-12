@@ -1,5 +1,128 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
+import { Maximize2, X } from "lucide-react";
+
+const REAL_SCREENSHOTS = {
+  "jualinaja-pos": {
+    src: "/projects/jualinaja-pos-preview.jpg",
+    title: "JualinAja POS",
+    urlLabel: "jualinajapos.web.id",
+    alt: "Preview asli aplikasi kasir cloud JualinAja POS",
+  },
+  nusava: {
+    src: "/projects/nusava-preview.jpg",
+    title: "Nusava",
+    urlLabel: "nusava-jet.vercel.app",
+    alt: "Preview asli aplikasi web Nusava Marketplace",
+  },
+};
+
+function RealScreenshotPreview({ config }) {
+  const [zoomed, setZoomed] = useState(false);
+
+  useEffect(() => {
+    if (!zoomed) return;
+    const onKeyDown = (e) => {
+      if (e.key === "Escape") setZoomed(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [zoomed]);
+
+  return (
+    <>
+      <div className="w-full rounded-2xl bg-[var(--bg-surface)] border border-black/[0.06] dark:border-white/[0.08] shadow-xs overflow-hidden select-none">
+        {/* Clean Minimal Browser Topbar */}
+        <div className="px-3 py-2 border-b border-[var(--border-main)] flex items-center justify-between gap-2 bg-[var(--bg-elevated)]/80">
+          <div className="flex items-center gap-2 min-w-0">
+            <span className="flex items-center gap-1 shrink-0" aria-hidden="true">
+              <span className="w-2 h-2 rounded-full bg-black/15 dark:bg-white/20" />
+              <span className="w-2 h-2 rounded-full bg-black/15 dark:bg-white/20" />
+              <span className="w-2 h-2 rounded-full bg-black/15 dark:bg-white/20" />
+            </span>
+            <span className="text-[10.5px] font-medium text-[var(--text-subtle)] truncate">
+              {config.urlLabel}
+            </span>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setZoomed(true)}
+            aria-label={`Perbesar preview ${config.title}`}
+            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-semibold text-[var(--text-subtle)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer shrink-0"
+          >
+            <Maximize2 size={11} />
+            <span className="hidden sm:inline">Perbesar</span>
+          </button>
+        </div>
+
+        {/* Crisp Real Screenshot */}
+        <button
+          type="button"
+          onClick={() => setZoomed(true)}
+          className="group relative block w-full aspect-[16/10] bg-white overflow-hidden cursor-zoom-in text-left"
+          aria-label={`Lihat tampilan penuh ${config.title}`}
+        >
+          <img
+            src={config.src}
+            alt={config.alt}
+            loading="lazy"
+            className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-300 block"
+          />
+        </button>
+      </div>
+
+      {/* Fullscreen Lightbox Preview */}
+      {typeof document !== "undefined" &&
+        createPortal(
+          <AnimatePresence>
+            {zoomed && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.18 }}
+                onClick={() => setZoomed(false)}
+                className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center cursor-zoom-out"
+              >
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.96, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96, y: 8 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[var(--bg-surface)] border border-white/15 shadow-2xl cursor-default"
+                >
+                  <div className="px-4 py-2.5 border-b border-[var(--border-main)] bg-[var(--bg-elevated)] flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold text-[var(--text-main)]">
+                      {config.urlLabel}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setZoomed(false)}
+                      aria-label="Tutup preview"
+                      className="p-1.5 rounded-lg text-[var(--text-subtle)] hover:text-[var(--text-main)] hover:bg-[var(--bg-surface)] transition-colors cursor-pointer"
+                    >
+                      <X size={16} />
+                    </button>
+                  </div>
+                  <div className="max-h-[82vh] overflow-auto bg-white">
+                    <img
+                      src={config.src}
+                      alt={config.alt}
+                      className="w-full h-auto block"
+                    />
+                  </div>
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
+    </>
+  );
+}
 
 function PosPreview() {
   const [tab, setTab] = useState("kasir");
@@ -434,6 +557,9 @@ function WmsPreview() {
 }
 
 export default function ProjectPreview({ id }) {
+  if (REAL_SCREENSHOTS[id]) {
+    return <RealScreenshotPreview config={REAL_SCREENSHOTS[id]} />;
+  }
   if (id === "jualinaja-pos") return <PosPreview />;
   if (id === "nusava") return <NusavaPreview />;
   if (id === "cariclipper") return <CariClipperPreview />;

@@ -118,7 +118,8 @@ export const translations = {
             "Menyatukan frontend dan backend dalam satu TypeScript monorepo agar pengembangan antar modul lebih rapi.",
           ],
           github: null,
-          demo: null,
+          demo: "https://nusava-jet.vercel.app/",
+          demoLabel: "nusava-jet.vercel.app",
         },
         {
           id: "cariclipper",
@@ -366,25 +367,11 @@ export const translations = {
             "Pesanan langsung masuk ke layar dapur dalam hitungan detik dan mengurangi salah buat saat jam ramai.",
         },
         {
-          id: "bom-wac",
-          projectId: "jualinaja-pos",
-          projectName: "JualinAja POS",
-          icon: "calculator",
-          tone: "cream",
-          title: "Hitung Stok & HPP Bahan Otomatis",
-          problem:
-            "Harga beli bahan baku F&B sering berubah, sehingga hitungan margin cabang mudah meleset.",
-          solution:
-            "Menerapkan resep bahan (BOM) dan hitung rata-rata bergerak (Moving WAC) di transaksi database.",
-          impact:
-            "Stok bahan langsung terpotong otomatis tiap transaksi dan laba bersih per menu terbaca akurat.",
-        },
-        {
           id: "ts-monorepo",
           projectId: "nusava",
           projectName: "Nusava",
           icon: "branch",
-          tone: "mist",
+          tone: "cream",
           title: "Monorepo TypeScript Frontend & Backend",
           problem:
             "Perubahan field API sering memicu bug di tampilan saat fitur katalog dan transaksi bertambah.",
@@ -392,6 +379,20 @@ export const translations = {
             "Menyatukan frontend Next.js dan backend Node.js dalam satu TypeScript monorepo dengan tipe bersama.",
           impact:
             "Perbedaan tipe data langsung terdeteksi saat menulis kode sebelum sempat naik ke produksi.",
+        },
+        {
+          id: "wms-stock-audit",
+          projectId: "wms-system",
+          projectName: "WMS Gudang",
+          icon: "package",
+          tone: "mist",
+          title: "Catat Stok Masuk & Keluar Tanpa Selisih",
+          problem:
+            "Rekap barang gudang lewat spreadsheet manual sering menimbulkan selisih antara stok fisik dan laporan.",
+          solution:
+            "Setiap transaksi masuk dan keluar dicatat langsung lewat API Laravel & MySQL dengan log mutasi otomatis.",
+          impact:
+            "Sisa stok terbaca real-time per SKU dan proses cek laporan gudang jauh lebih cepat.",
         },
       ],
     },
@@ -544,7 +545,8 @@ export const translations = {
             "Kept frontend and backend inside one TypeScript monorepo so modules stay cleanly typed.",
           ],
           github: null,
-          demo: null,
+          demo: "https://nusava-jet.vercel.app/",
+          demoLabel: "nusava-jet.vercel.app",
         },
         {
           id: "cariclipper",
@@ -792,25 +794,11 @@ export const translations = {
             "Orders land in the kitchen immediately, cutting missed tickets during peak hours.",
         },
         {
-          id: "bom-wac",
-          projectId: "jualinaja-pos",
-          projectName: "JualinAja POS",
-          icon: "calculator",
-          tone: "cream",
-          title: "Automated Stock & Cost Tracking",
-          problem:
-            "Fluctuating F&B ingredient prices made manual branch profit tracking error-prone.",
-          solution:
-            "Built recipe-based Bill of Materials (BOM) with Moving Weighted Average Cost (WAC) inside database transactions.",
-          impact:
-            "Raw stock deducts automatically on every sale while keeping menu margins accurate.",
-        },
-        {
           id: "ts-monorepo",
           projectId: "nusava",
           projectName: "Nusava",
           icon: "branch",
-          tone: "mist",
+          tone: "cream",
           title: "Shared TypeScript Monorepo",
           problem:
             "API payload changes kept causing quiet UI breakages as catalog and checkout modules grew.",
@@ -818,6 +806,20 @@ export const translations = {
             "Unified the Next.js frontend and Node.js backend inside one TypeScript monorepo with shared types.",
           impact:
             "Schema mismatches get caught while coding instead of slipping into production.",
+        },
+        {
+          id: "wms-stock-audit",
+          projectId: "wms-system",
+          projectName: "Warehouse WMS",
+          icon: "package",
+          tone: "mist",
+          title: "Accurate Stock-In & Stock-Out Ledger",
+          problem:
+            "Manual spreadsheet logs frequently led to mismatches between physical warehouse counts and reports.",
+          solution:
+            "Recorded every inbound and outbound movement via Laravel & MySQL transactions with automatic audit logs.",
+          impact:
+            "Live stock balances stay reliable per SKU and monthly warehouse audits take minutes instead of hours.",
         },
       ],
     },

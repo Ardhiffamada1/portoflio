@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import {
   Radio,
-  Calculator,
+  Package,
   GitBranch,
   ArrowRight,
   AlertCircle,
@@ -13,7 +13,7 @@ import Tilt3D from "./Tilt3D";
 
 const NOTE_ICONS = {
   radio: Radio,
-  calculator: Calculator,
+  package: Package,
   branch: GitBranch,
 };
 
