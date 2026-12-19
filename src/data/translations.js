@@ -20,7 +20,7 @@ export const translations = {
       barItem1Sub: "Full-Time & Independen",
       barItem2Label: "Lokasi",
       barItem2Value: "Semarang, ID",
-      barItem2Sub: "Siap Relokasi · Full-Time",
+      barItem2Sub: "Aktif Bekerja · Full-Stack",
       barCta: "Lihat Proyek",
       barCtaSub: "4 Karya Utama",
     },
@@ -314,15 +314,15 @@ export const translations = {
           desc: "Menulis kode terstruktur supaya mudah dilanjutkan rekan satu tim.",
         },
       ],
-      snapshotTitle: "Info cepat untuk recruiter",
+      snapshotTitle: "Ringkasan profil",
       snapshotSubtitle:
-        "Ringkasan target posisi, stack utama, dan ketersediaan kerja.",
-      snapshotCta: "Jadwalkan Diskusi",
+        "Gambaran singkat peran saat ini, stack utama, dan status kerja.",
+      snapshotCta: "Mari Berdiskusi",
       snapshotItems: [
         {
-          label: "Target Posisi",
+          label: "Peran & Fokus",
           value: "Full-Stack / Software Engineer",
-          sub: "Full-Time",
+          sub: "Aplikasi web & sistem bisnis",
         },
         {
           label: "Stack Andalan",
@@ -330,14 +330,14 @@ export const translations = {
           sub: "Laravel · PostgreSQL · Docker",
         },
         {
-          label: "Skema & Lokasi",
-          value: "Semarang · Siap Relokasi",
-          sub: "On-Site, Hybrid, atau Remote",
+          label: "Domisili",
+          value: "Semarang, Indonesia",
+          sub: "Waktu Indonesia Barat (WIB)",
         },
         {
-          label: "Ketersediaan",
-          value: "Siap Bergabung",
-          sub: "Terbuka untuk tes teknis & interview",
+          label: "Status Saat Ini",
+          value: "Aktif Bekerja",
+          sub: "Terbuka untuk networking & diskusi teknologi",
         },
       ],
     },
@@ -399,7 +399,7 @@ export const translations = {
     contact: {
       title: "Kontak",
       description:
-        "Terbuka untuk posisi full-time (siap relokasi) maupun diskusi proyek web. Silakan hubungi lewat email atau LinkedIn.",
+        "Saat ini sedang fokus bekerja, namun tetap terbuka untuk networking, diskusi teknologi, maupun kolaborasi proyek tertentu. Silakan hubungi lewat email atau LinkedIn.",
       btnEmail: "Kirim Email",
       btnLinkedin: "Pesan di LinkedIn",
       quickMsgTitle: "Kirim Pesan",
@@ -447,7 +447,7 @@ export const translations = {
       barItem1Sub: "Full-Time & Independent",
       barItem2Label: "Location",
       barItem2Value: "Semarang, ID",
-      barItem2Sub: "Open to Relocation",
+      barItem2Sub: "Currently Working · Full-Stack",
       barCta: "View Projects",
       barCtaSub: "4 Selected Works",
     },
@@ -741,15 +741,15 @@ export const translations = {
           desc: "Writing readable, structured code that teammates can easily pick up.",
         },
       ],
-      snapshotTitle: "Quick snapshot for recruiters",
+      snapshotTitle: "Profile snapshot",
       snapshotSubtitle:
-        "Summary of target role, core stack, and availability.",
-      snapshotCta: "Schedule a Chat",
+        "A quick overview of my current role focus, core stack, and status.",
+      snapshotCta: "Let's Connect",
       snapshotItems: [
         {
-          label: "Target Role",
+          label: "Role & Focus",
           value: "Full-Stack / Software Engineer",
-          sub: "Full-Time",
+          sub: "Web apps & business systems",
         },
         {
           label: "Core Stack",
@@ -757,14 +757,14 @@ export const translations = {
           sub: "Laravel · PostgreSQL · Docker",
         },
         {
-          label: "Work Mode & Location",
-          value: "Semarang · Open to Relocate",
-          sub: "On-Site, Hybrid, or Remote",
+          label: "Based In",
+          value: "Semarang, Indonesia",
+          sub: "Western Indonesian Time (WIB)",
         },
         {
-          label: "Availability",
-          value: "Ready to Join",
-          sub: "Open for technical screening & interviews",
+          label: "Current Status",
+          value: "Currently Employed",
+          sub: "Open to networking & tech discussions",
         },
       ],
     },
@@ -826,7 +826,7 @@ export const translations = {
     contact: {
       title: "Contact",
       description:
-        "Open for full-time roles (open to relocation) or web project discussions. Reach out directly via email or LinkedIn.",
+        "Currently focused on my role, while staying open to networking, tech discussions, and select collaborations. Reach out via email or LinkedIn.",
       btnEmail: "Send Email",
       btnLinkedin: "Message on LinkedIn",
       quickMsgTitle: "Send a Message",
