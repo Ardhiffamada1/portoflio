@@ -420,20 +420,30 @@ function CariClipperPreview() {
             { id: "all", label: "Semua" },
             { id: "short", label: "Short-Form" },
             { id: "podcast", label: "Podcast" },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setFilter(item.id)}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
-                filter === item.id
-                  ? "bg-[var(--brand-blue)] text-white dark:text-[#0A0A0B]"
-                  : "text-[var(--text-subtle)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          ].map((item) => {
+            const active = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={`relative px-2 py-0.5 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "text-white dark:text-[#0A0A0B]"
+                    : "text-[var(--text-subtle)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="cariClipperTabPill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-md bg-[var(--brand-blue)]"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -506,20 +516,30 @@ function WmsPreview() {
             { id: "all", label: "Semua" },
             { id: "in", label: "Masuk" },
             { id: "out", label: "Keluar" },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setFilter(item.id)}
-              className={`px-2 py-0.5 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
-                filter === item.id
-                  ? "bg-[var(--brand-blue)] text-white dark:text-[#0A0A0B]"
-                  : "text-[var(--text-subtle)] hover:text-[var(--text-main)]"
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          ].map((item) => {
+            const active = filter === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={`relative px-2 py-0.5 rounded-md text-[10px] font-semibold transition-colors cursor-pointer ${
+                  active
+                    ? "text-white dark:text-[#0A0A0B]"
+                    : "text-[var(--text-subtle)] hover:text-[var(--text-main)]"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="wmsTabPill"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded-md bg-[var(--brand-blue)]"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 

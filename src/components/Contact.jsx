@@ -3,6 +3,8 @@ import { Mail, Check, Copy, ArrowUpRight, Globe, Send } from "lucide-react";
 import FadeIn from "./FadeIn";
 import TechLogo from "./TechLogo";
 import Tilt3D from "./Tilt3D";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 export default function Contact({ t, onNotify }) {
   const [copied, setCopied] = useState(false);
@@ -33,10 +35,10 @@ export default function Contact({ t, onNotify }) {
   };
 
   return (
-    <section
-      id="contact"
-      className="py-16 sm:py-24 border-t border-[var(--border-main)]"
-    >
+    <section id="contact" className="py-16 sm:py-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-12 sm:mb-16 -mt-16 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <div className="rounded-[32px] bg-[var(--bar-cream)] border border-[var(--bar-cream-border)] p-6 sm:p-10 lg:p-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
@@ -44,12 +46,20 @@ export default function Contact({ t, onNotify }) {
             <FadeIn variant="slideRight" className="lg:col-span-7 space-y-6">
               <div className="flex items-start justify-between gap-5">
                 <div className="space-y-2.5 max-w-md">
-                  <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[var(--text-main)]">
-                    {t.contact.title}
-                  </h2>
-                  <p className="text-sm sm:text-[15.5px] text-[var(--text-subtle)] leading-relaxed">
-                    {t.contact.description}
-                  </p>
+                  <KineticText
+                    as="h2"
+                    mode="clip"
+                    text={t.contact.title}
+                    className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.12] text-[var(--text-main)]"
+                  />
+                  <KineticText
+                    as="p"
+                    mode="blur"
+                    delay={0.08}
+                    stagger={0.025}
+                    text={t.contact.description}
+                    className="text-sm sm:text-[15.5px] text-[var(--text-subtle)] leading-relaxed"
+                  />
                 </div>
 
                 <Tilt3D maxTilt={5} className="hidden sm:block w-24 shrink-0">
@@ -86,7 +96,7 @@ export default function Contact({ t, onNotify }) {
                 <button
                   onClick={handleCopy}
                   type="button"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--brand-blue)] text-xs font-mono font-medium text-[var(--text-main)] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] hover:border-[var(--brand-blue)] text-xs font-semibold text-[var(--text-main)] transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <Check size={14} className="text-[var(--brand-blue)]" />

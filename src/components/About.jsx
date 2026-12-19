@@ -1,5 +1,8 @@
 import FadeIn from "./FadeIn";
 import Tilt3D from "./Tilt3D";
+import HairlineDraw from "./HairlineDraw";
+import ScrollRevealText from "./ScrollRevealText";
+import KineticText from "./KineticText";
 
 const SHOWCASE_ASSETS = {
   product: "/illustrations/frontend-ui-3d.jpg",
@@ -13,22 +16,26 @@ const TONE_CLASS = {
 
 export default function About({ t }) {
   return (
-    <section
-      id="about"
-      className="py-14 sm:py-20 border-t border-[var(--border-main)]"
-    >
+    <section id="about" className="py-14 sm:py-20">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-10 sm:mb-14 -mt-14 sm:-mt-20">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-10">
         <FadeIn variant="clip">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-end">
             <div className="md:col-span-5">
-              <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[var(--text-main)]">
-                {t.about.title}
-              </h2>
+              <KineticText
+                as="h2"
+                mode="clip"
+                text={t.about.title}
+                className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[var(--text-main)]"
+              />
             </div>
             <div className="md:col-span-7">
-              <p className="text-[15px] text-[var(--text-subtle)] leading-relaxed">
-                {t.about.subtitle}
-              </p>
+              <ScrollRevealText
+                text={t.about.subtitle}
+                className="text-[15.5px] sm:text-[16.5px] font-medium text-[var(--text-main)] leading-relaxed"
+              />
             </div>
           </div>
         </FadeIn>

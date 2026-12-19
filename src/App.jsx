@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, MotionConfig } from "framer-motion";
 import { ArrowUp, Check } from "lucide-react";
 import { translations } from "./data/translations";
 import Navbar from "./components/Navbar";
@@ -16,9 +16,13 @@ import Footer from "./components/Footer";
 import CommandPalette from "./components/CommandPalette";
 import AdminStudio from "./components/AdminStudio";
 import ProjectDetailPage from "./components/ProjectDetailPage";
+import PlaygroundPage from "./components/PlaygroundPage";
 import NotFoundPage from "./components/NotFoundPage";
+import SmoothScroll from "./components/SmoothScroll";
+import TechMarquee from "./components/TechMarquee";
+import CurtainIntro from "./components/CurtainIntro";
 
-const STORAGE_KEY = "portfolio_json_preview_v9";
+const STORAGE_KEY = "portfolio_json_preview_v10";
 
 const getInitialJsonData = () => ({
   EN: {
@@ -123,6 +127,7 @@ export default function App() {
 
   const isHomeRoute = pathname === "/";
   const isStudioRoute = pathname === "/studio-amp";
+  const isPlaygroundRoute = pathname === "/playground" || pathname === "/tools";
   const projectMatch = pathname.match(/^\/projects\/([^/]+)$/);
   const activeProjectId = projectMatch ? decodeURIComponent(projectMatch[1]) : null;
 
@@ -231,18 +236,24 @@ export default function App() {
     ? t.projects.items.find((p) => p.id === activeProjectId) || null
     : null;
 
-  const isNotFound = !isHomeRoute && !isStudioRoute && !activeProject;
+  const isNotFound =
+    !isHomeRoute && !isStudioRoute && !isPlaygroundRoute && !activeProject;
 
   const routeKey = isStudioRoute
     ? "studio"
-    : activeProject
-      ? `project-${activeProject.id}`
-      : isNotFound
-        ? "not-found"
-        : "home";
+    : isPlaygroundRoute
+      ? "playground"
+      : activeProject
+        ? `project-${activeProject.id}`
+        : isNotFound
+          ? "not-found"
+          : "home";
 
   return (
-    <AnimatePresence mode="wait">
+    <MotionConfig reducedMotion="user">
+      {isHomeRoute && <CurtainIntro />}
+      {!isStudioRoute && <SmoothScroll />}
+      <AnimatePresence mode="wait">
       {isStudioRoute ? (
         <motion.div
           key={routeKey}
@@ -256,6 +267,23 @@ export default function App() {
             portfolioData={portfolioData}
             onUpdateData={handleUpdatePortfolioData}
             onResetData={handleResetPortfolioData}
+          />
+        </motion.div>
+      ) : isPlaygroundRoute ? (
+        <motion.div
+          key={routeKey}
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -12 }}
+          transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <PlaygroundPage
+            lang={lang}
+            setLang={setLang}
+            theme={theme}
+            setTheme={setTheme}
+            onBack={() => navigatePath("/")}
+            onNotify={showToast}
           />
         </motion.div>
       ) : activeProject ? (
@@ -312,11 +340,13 @@ export default function App() {
             theme={theme}
             setTheme={setTheme}
             t={t}
+            onOpenPlayground={() => navigatePath("/playground")}
           />
 
           {/* Exact order matching Navbar: About -> Projects -> Experience -> Skills -> Education -> Contact */}
           <main>
             <Hero t={t} onNotify={showToast} />
+            <TechMarquee />
             <About t={t} />
             <HiringReady t={t} />
             <Projects
@@ -333,7 +363,12 @@ export default function App() {
             <Contact t={t} onNotify={showToast} />
           </main>
 
-          <Footer />
+          <Footer
+            lang={lang}
+            t={t}
+            showNavLinks
+            onOpenPlayground={() => navigatePath("/playground")}
+          />
 
           <CommandPalette
             isOpen={cmdOpen}
@@ -344,22 +379,6 @@ export default function App() {
             setTheme={setTheme}
             t={t}
           />
-
-          {/* Subtle Copy Toast */}
-          <AnimatePresence>
-            {toastMsg && (
-              <motion.div
-                initial={{ opacity: 0, y: 14, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 10, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
-                className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--text-main)] text-[var(--bg-main)] text-xs font-semibold shadow-lg"
-              >
-                <Check size={14} />
-                <span>{toastMsg}</span>
-              </motion.div>
-            )}
-          </AnimatePresence>
 
           <AnimatePresence>
             {showTopBtn && (
@@ -380,6 +399,23 @@ export default function App() {
           </AnimatePresence>
         </motion.div>
       )}
-    </AnimatePresence>
+      </AnimatePresence>
+
+      {/* Global Toast Notification (Home + Playground) */}
+      <AnimatePresence>
+        {toastMsg && (
+          <motion.div
+            initial={{ opacity: 0, y: 14, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 10, scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[110] inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[var(--text-main)] text-[var(--bg-main)] text-xs font-semibold shadow-lg"
+          >
+            <Check size={14} />
+            <span>{toastMsg}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </MotionConfig>
   );
 }

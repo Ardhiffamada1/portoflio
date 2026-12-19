@@ -10,7 +10,7 @@ export const translations = {
     },
     hero: {
       name: "Ardhiffa Mada Perdana",
-      location: "Semarang, Indonesia",
+      location: "Jakarta, Indonesia",
       headlineLine1: "Full-Stack",
       headlineLine2: "web engineer",
       tagline:
@@ -19,7 +19,7 @@ export const translations = {
       barItem1Value: "2+ Tahun",
       barItem1Sub: "Full-Time & Independen",
       barItem2Label: "Lokasi",
-      barItem2Value: "Semarang, ID",
+      barItem2Value: "Jakarta, ID",
       barItem2Sub: "Aktif Bekerja · Full-Stack",
       barCta: "Lihat Proyek",
       barCtaSub: "4 Karya Utama",
@@ -27,7 +27,7 @@ export const translations = {
     about: {
       title: "Yang saya kerjakan",
       subtitle:
-        "Saya Ardhiffa Mada Perdana, Full-Stack Developer asal Semarang. Fokus membangun aplikasi web operasional — mulai dari sistem kasir cloud, marketplace, hingga manajemen gudang.",
+        "Saya Ardhiffa Mada Perdana, Full-Stack Developer berbasis di Jakarta. Fokus membangun aplikasi web operasional — mulai dari sistem kasir cloud, marketplace, hingga manajemen gudang.",
       showcase: [
         {
           id: "product",
@@ -169,7 +169,7 @@ export const translations = {
           role: "Full-Stack Developer",
           company: "Logicraft",
           type: "Independen / Freelance",
-          location: "Semarang",
+          location: "",
           link: "https://logicraft-id.com",
           linkLabel: "logicraft-id.com",
           stack: ["Next.js", "React.js", "TypeScript", "Laravel", "PostgreSQL", "Supabase", "Docker", "Vercel"],
@@ -184,7 +184,7 @@ export const translations = {
           role: "Full-Stack / Frontend Developer",
           company: "PT Indonesia Development Corner",
           type: "Full-Time On-Site",
-          location: "Semarang",
+          location: "",
           link: "https://maugame.com",
           linkLabel: "maugame.com",
           stack: ["Next.js", "Tailwind CSS", "Laravel", "PHP", "MySQL", "Docker", "AWS", "CI/CD"],
@@ -199,7 +199,7 @@ export const translations = {
           role: "Frontend Developer Intern",
           company: "Udinus Center of Excellence",
           type: "Magang On-Site",
-          location: "Semarang",
+          location: "",
           stack: ["React.js", "Ant Design", "Figma", "Notion", "Scrum"],
           points: [
             "Membangun komponen antarmuka responsif untuk platform e-commerce UMKM Jawa Tengah menggunakan React.js dan Ant Design.",
@@ -267,7 +267,7 @@ export const translations = {
       eduLabel: "Pendidikan",
       eduDegree: "S1 Teknik Informatika (S.Kom.)",
       eduInstitution: "Universitas Dian Nuswantoro (UDINUS)",
-      eduMeta: "Semarang · Lulus 2026",
+      eduMeta: "Lulus 2026",
       thesisLabel: "Tugas Akhir",
       thesisTitle:
         "Perancangan dan Pengembangan Web-Based Warehouse Management System (WMS) untuk Optimalisasi Inventaris Pergudangan.",
@@ -331,8 +331,8 @@ export const translations = {
         },
         {
           label: "Domisili",
-          value: "Semarang, Indonesia",
-          sub: "Waktu Indonesia Barat (WIB)",
+          value: "Jakarta, Indonesia",
+          sub: "DKI Jakarta",
         },
         {
           label: "Status Saat Ini",
@@ -437,7 +437,7 @@ export const translations = {
     },
     hero: {
       name: "Ardhiffa Mada Perdana",
-      location: "Semarang, Indonesia",
+      location: "Jakarta, Indonesia",
       headlineLine1: "Full-Stack",
       headlineLine2: "web engineer",
       tagline:
@@ -446,7 +446,7 @@ export const translations = {
       barItem1Value: "2+ Years",
       barItem1Sub: "Full-Time & Independent",
       barItem2Label: "Location",
-      barItem2Value: "Semarang, ID",
+      barItem2Value: "Jakarta, ID",
       barItem2Sub: "Currently Working · Full-Stack",
       barCta: "View Projects",
       barCtaSub: "4 Selected Works",
@@ -454,7 +454,7 @@ export const translations = {
     about: {
       title: "What I work on",
       subtitle:
-        "I am Ardhiffa Mada Perdana, a Full-Stack Developer based in Semarang focused on operational web applications — from cloud POS and marketplaces to warehouse systems.",
+        "I am Ardhiffa Mada Perdana, a Full-Stack Developer based in Jakarta focused on operational web applications — from cloud POS and marketplaces to warehouse systems.",
       showcase: [
         {
           id: "product",
@@ -596,7 +596,7 @@ export const translations = {
           role: "Full-Stack Developer",
           company: "Logicraft",
           type: "Independent / Freelance",
-          location: "Semarang",
+          location: "",
           link: "https://logicraft-id.com",
           linkLabel: "logicraft-id.com",
           stack: ["Next.js", "React.js", "TypeScript", "Laravel", "PostgreSQL", "Supabase", "Docker", "Vercel"],
@@ -611,7 +611,7 @@ export const translations = {
           role: "Full-Stack / Frontend Developer",
           company: "PT Indonesia Development Corner",
           type: "Full-Time On-Site",
-          location: "Semarang",
+          location: "",
           link: "https://maugame.com",
           linkLabel: "maugame.com",
           stack: ["Next.js", "Tailwind CSS", "Laravel", "PHP", "MySQL", "Docker", "AWS", "CI/CD"],
@@ -626,7 +626,7 @@ export const translations = {
           role: "Frontend Developer Intern",
           company: "Udinus Center of Excellence",
           type: "On-Site Internship",
-          location: "Semarang",
+          location: "",
           stack: ["React.js", "Ant Design", "Figma", "Notion", "Scrum"],
           points: [
             "Built responsive UI components for a Central Java MSME e-commerce platform with React.js and Ant Design.",
@@ -694,7 +694,7 @@ export const translations = {
       eduLabel: "Education",
       eduDegree: "B.C.S. in Informatics (S.Kom.)",
       eduInstitution: "Universitas Dian Nuswantoro (UDINUS)",
-      eduMeta: "Semarang · Class of 2026",
+      eduMeta: "Class of 2026",
       thesisLabel: "Final Thesis",
       thesisTitle:
         "Design and Development of a Web-Based Warehouse Management System (WMS) for Warehouse Inventory Optimization.",
@@ -758,8 +758,8 @@ export const translations = {
         },
         {
           label: "Based In",
-          value: "Semarang, Indonesia",
-          sub: "Western Indonesian Time (WIB)",
+          value: "Jakarta, Indonesia",
+          sub: "Greater Jakarta",
         },
         {
           label: "Current Status",

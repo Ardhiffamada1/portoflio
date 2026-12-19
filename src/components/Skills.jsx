@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronRight } from "lucide-react";
 import FadeIn from "./FadeIn";
 import TechLogo from "./TechLogo";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 const CATEGORY_META = {
   frontend: {
@@ -165,19 +167,27 @@ export default function Skills({ t }) {
   const activeMeta = CATEGORY_META[activeId] || CATEGORY_META.frontend;
 
   return (
-    <section
-      id="skills"
-      className="py-16 sm:py-24 border-t border-[var(--border-main)]"
-    >
+    <section id="skills" className="py-16 sm:py-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-12 sm:mb-16 -mt-16 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-8">
         <FadeIn variant="clip">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
-              {t.skills.title}
-            </h2>
-            <p className="text-sm text-[var(--text-subtle)]">
-              {t.skills.subtitle}
-            </p>
+            <KineticText
+              as="h2"
+              mode="clip"
+              text={t.skills.title}
+              className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]"
+            />
+            <KineticText
+              as="p"
+              mode="blur"
+              delay={0.08}
+              stagger={0.03}
+              text={t.skills.subtitle}
+              className="text-sm text-[var(--text-subtle)]"
+            />
           </div>
         </FadeIn>
 
@@ -216,7 +226,7 @@ export default function Skills({ t }) {
                       <span className="text-sm font-bold truncate">
                         {tab.title}
                       </span>
-                      <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                      <span className="text-[11px] font-semibold text-[var(--text-muted)]">
                         {tab.count}
                       </span>
                     </span>

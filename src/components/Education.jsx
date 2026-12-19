@@ -1,18 +1,23 @@
 import { GraduationCap, Award, Languages, BookOpen } from "lucide-react";
 import FadeIn from "./FadeIn";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 export default function Education({ t }) {
   return (
-    <section
-      id="education"
-      className="py-16 sm:py-24 border-t border-[var(--border-main)]"
-    >
+    <section id="education" className="py-16 sm:py-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-12 sm:mb-16 -mt-16 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6">
         <FadeIn variant="clip">
           <div className="mb-10 sm:mb-12">
-            <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
-              {t.education.title}
-            </h2>
+            <KineticText
+              as="h2"
+              mode="clip"
+              text={t.education.title}
+              className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]"
+            />
           </div>
         </FadeIn>
 

@@ -13,6 +13,8 @@ import {
 import FadeIn from "./FadeIn";
 import TechLogo from "./TechLogo";
 import Tilt3D from "./Tilt3D";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 const WORKFLOW_ICONS = {
   agile: Users,
@@ -58,19 +60,30 @@ export default function HiringReady({ t }) {
   if (!hiring) return null;
 
   return (
-    <section className="py-16 sm:py-24 border-t border-[var(--border-main)]">
+    <section className="py-16 sm:py-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-12 sm:mb-16 -mt-16 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-14 sm:space-y-16">
         {/* Part 1: How I Work in a Team */}
         <div className="space-y-8">
           <FadeIn variant="clip">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div className="space-y-2.5 max-w-xl">
-                <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
-                  {hiring.title}
-                </h2>
-                <p className="text-sm text-[var(--text-subtle)] leading-relaxed">
-                  {hiring.subtitle}
-                </p>
+                <KineticText
+                  as="h2"
+                  mode="clip"
+                  text={hiring.title}
+                  className="text-[26px] sm:text-[34px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]"
+                />
+                <KineticText
+                  as="p"
+                  mode="blur"
+                  delay={0.1}
+                  stagger={0.03}
+                  text={hiring.subtitle}
+                  className="text-sm text-[var(--text-subtle)] leading-relaxed"
+                />
               </div>
 
               <Tilt3D maxTilt={5} className="w-24 sm:w-28 shrink-0">

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Globe, Sun, Moon, Compass } from "lucide-react";
 import Footer from "./Footer";
+import { transitionTheme } from "../utils/themeTransition";
 
 const BrandMark = () => (
   <span className="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-[var(--brand-blue)] text-white dark:text-[#0A0A0B] shadow-2xs shrink-0 transition-colors">
@@ -55,7 +56,9 @@ export default function NotFoundPage({
 
             <button
               type="button"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={(e) =>
+                transitionTheme(theme === "dark" ? "light" : "dark", setTheme, e)
+              }
               className="p-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-surface)] text-[var(--text-subtle)] hover:text-[var(--text-main)] hover:border-[var(--border-hover)] transition-colors cursor-pointer"
               aria-label="Toggle theme"
             >
@@ -113,7 +116,7 @@ export default function NotFoundPage({
         </motion.div>
       </main>
 
-      <Footer />
+      <Footer lang={lang} showNavLinks={false} />
     </div>
   );
 }

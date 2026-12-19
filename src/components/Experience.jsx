@@ -1,43 +1,51 @@
 import { ArrowUpRight, Briefcase, Globe, MapPin } from "lucide-react";
 import FadeIn from "./FadeIn";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 const TONE_STRIP = ["tone-mint", "tone-cream", "tone-mist"];
 
 export default function Experience({ t }) {
   return (
-    <section
-      id="experience"
-      className="py-18 sm:py-24 border-t border-[var(--border-main)]"
-    >
+    <section id="experience" className="py-18 sm:py-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-14 sm:mb-18 -mt-18 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-8 md:space-y-10">
         <FadeIn variant="clip">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-end">
             <div className="md:col-span-5">
-              <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
-                {t.experience.title}
-              </h2>
+              <KineticText
+                as="h2"
+                mode="clip"
+                text={t.experience.title}
+                className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]"
+              />
             </div>
             <div className="md:col-span-7 md:text-right">
               {t.experience.subtitle && (
-                <p className="text-sm sm:text-[15px] text-[var(--text-subtle)] leading-relaxed">
-                  {t.experience.subtitle}
-                </p>
+                <KineticText
+                  as="p"
+                  mode="blur"
+                  delay={0.08}
+                  stagger={0.03}
+                  text={t.experience.subtitle}
+                  className="text-sm sm:text-[15px] text-[var(--text-subtle)] leading-relaxed"
+                />
               )}
             </div>
           </div>
         </FadeIn>
 
-        {/* Mobile: Project-style rounded cards | Desktop: Clean editorial hairline timeline */}
-        <div className="space-y-5 md:space-y-0 md:divide-y md:divide-[var(--border-main)] md:border-t md:border-b md:border-[var(--border-main)]">
+        {/* Mobile: Project-style rounded cards | Desktop: Editorial hairline timeline with animated HairlineDraw */}
+        <div className="space-y-5 md:space-y-0">
+          <HairlineDraw className="hidden md:block" />
           {t.experience.items.map((exp, index) => {
             const tone = TONE_STRIP[index % TONE_STRIP.length];
 
             return (
-              <FadeIn
-                key={`${exp.company}-${index}`}
-                delay={index * 0.06}
-                variant="slideRight"
-              >
+              <div key={`${exp.company}-${index}`}>
+                <FadeIn delay={index * 0.06} variant="slideRight">
                 <article className="rounded-3xl overflow-hidden border border-[var(--border-main)] bg-[var(--bg-surface)] shadow-2xs md:rounded-none md:overflow-visible md:border-0 md:bg-transparent md:shadow-none md:py-8 lg:py-9 md:grid md:grid-cols-12 md:gap-8 group">
                   {/* Mobile Card Header */}
                   <div
@@ -51,7 +59,7 @@ export default function Experience({ t }) {
                         />
                         <span>{exp.type}</span>
                       </span>
-                      <span className="text-xs font-mono text-[var(--text-muted)]">
+                      <span className="text-xs font-medium text-[var(--text-muted)]">
                         {exp.period}
                       </span>
                     </div>
@@ -90,7 +98,7 @@ export default function Experience({ t }) {
 
                   {/* Desktop Left Period & Meta */}
                   <div className="hidden md:block md:col-span-4 space-y-1.5">
-                    <p className="text-xs font-mono font-medium text-[var(--text-main)]">
+                    <p className="text-xs font-semibold text-[var(--text-main)]">
                       {exp.period}
                     </p>
                     <p className="text-xs text-[var(--text-muted)]">
@@ -137,6 +145,11 @@ export default function Experience({ t }) {
                   </div>
                 </article>
               </FadeIn>
+              <HairlineDraw
+                className="hidden md:block"
+                delay={index * 0.06}
+              />
+            </div>
             );
           })}
         </div>

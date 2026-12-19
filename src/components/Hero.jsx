@@ -10,7 +10,8 @@ import {
 } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import FadeIn from "./FadeIn";
-import Tilt3D from "./Tilt3D";
+import DeveloperTypingScene from "./DeveloperTypingScene";
+import KineticText from "./KineticText";
 
 export default function Hero({ t, onNotify }) {
   const [copied, setCopied] = useState(false);
@@ -43,71 +44,114 @@ export default function Hero({ t, onNotify }) {
         {/* Top Row: Editorial Headline + Tactile 3D Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-6">
-            <FadeIn delay={0.02}>
-              <p className="text-xs sm:text-[13px] font-medium tracking-wide text-[var(--text-muted)]">
-                {t.hero.name} · {t.hero.location}
-              </p>
-            </FadeIn>
+            <KineticText
+              as="p"
+              mode="cipher"
+              immediate
+              text={`${t.hero.name} · ${t.hero.location}`}
+              className="text-xs sm:text-[13px] font-medium tracking-wide text-[var(--text-muted)]"
+            />
 
             <h1 className="text-[36px] sm:text-[58px] lg:text-[68px] font-extrabold tracking-[-0.04em] leading-[1.05] text-[var(--text-main)]">
               <span className="block overflow-hidden pb-1">
-                <motion.span
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-2"
-                >
-                  <span>{t.hero.headlineLine1}</span>
+                <span className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-2">
+                  <motion.span
+                    initial={{ y: "110%", opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 0.56, ease: [0.16, 1, 0.3, 1] }}
+                    className="inline-block"
+                  >
+                    {t.hero.headlineLine1}
+                  </motion.span>
                   <motion.a
                     href="#projects"
                     aria-label={t.nav.projects}
-                    whileHover={{ scale: 1.04 }}
+                    initial={{ scaleX: 0.25, opacity: 0 }}
+                    animate={{ scaleX: 1, opacity: 1 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 230,
+                      damping: 20,
+                      delay: 0.22,
+                    }}
+                    whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.96 }}
+                    style={{ originX: 0 }}
                     className="group inline-flex items-center justify-center h-[36px] w-[62px] sm:h-[52px] sm:w-[98px] lg:h-[56px] lg:w-[108px] rounded-full bg-[var(--brand-blue)] hover:bg-[var(--brand-blue-hover)] text-white dark:text-[#0A0A0B] transition-colors shadow-xs"
                   >
-                    <ArrowRight
-                      size={26}
-                      strokeWidth={2.3}
-                      className="w-5 h-5 sm:w-7 sm:h-7 group-hover:translate-x-1 transition-transform"
-                    />
+                    <motion.span
+                      initial={{ opacity: 0, x: -6 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ duration: 0.3, delay: 0.36 }}
+                    >
+                      <ArrowRight
+                        size={26}
+                        strokeWidth={2.3}
+                        className="w-5 h-5 sm:w-7 sm:h-7 group-hover:translate-x-1 transition-transform"
+                      />
+                    </motion.span>
                   </motion.a>
-                </motion.span>
+                </span>
               </span>
 
               <span className="block overflow-hidden pt-0.5 pb-1">
-                <motion.span
-                  initial={{ y: "100%", opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{
-                    duration: 0.42,
-                    delay: 0.08,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-2"
-                >
-                  <span>{t.hero.headlineLine2}</span>
+                <span className="flex flex-wrap items-center gap-x-2.5 sm:gap-x-4 gap-y-2">
+                  {t.hero.headlineLine2.split(" ").map((word, idx) => (
+                    <motion.span
+                      key={`${word}-${idx}`}
+                      initial={{ y: "115%", opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      transition={{
+                        duration: 0.58,
+                        delay: 0.12 + idx * 0.08,
+                        ease: [0.16, 1, 0.3, 1],
+                      }}
+                      className="inline-block font-editorial italic font-medium tracking-[-0.02em]"
+                    >
+                      {word}
+                    </motion.span>
+                  ))}
                   <motion.a
                     href="#contact"
                     aria-label={t.nav.contact}
-                    whileHover={{ scale: 1.04 }}
+                    initial={{ scaleX: 0.25, opacity: 0 }}
+                    animate={{ scaleX: 1, opacity: 1 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 230,
+                      damping: 20,
+                      delay: 0.34,
+                    }}
+                    whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.96 }}
+                    style={{ originX: 0 }}
                     className="group inline-flex items-center justify-center h-[36px] w-[62px] sm:h-[52px] sm:w-[98px] lg:h-[56px] lg:w-[108px] rounded-full bg-[var(--brand-coral)] hover:bg-[var(--brand-coral-hover)] text-white dark:text-[#0A0A0B] transition-colors shadow-xs"
                   >
-                    <ArrowUpRight
-                      size={26}
-                      strokeWidth={2.3}
-                      className="w-5 h-5 sm:w-7 sm:h-7 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                    />
+                    <motion.span
+                      initial={{ opacity: 0, x: -4, y: 4 }}
+                      animate={{ opacity: 1, x: 0, y: 0 }}
+                      transition={{ duration: 0.3, delay: 0.48 }}
+                    >
+                      <ArrowUpRight
+                        size={26}
+                        strokeWidth={2.3}
+                        className="w-5 h-5 sm:w-7 sm:h-7 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      />
+                    </motion.span>
                   </motion.a>
-                </motion.span>
+                </span>
               </span>
             </h1>
 
-            <FadeIn delay={0.14}>
-              <p className="max-w-xl text-[15.5px] sm:text-[17px] text-[var(--text-subtle)] leading-relaxed">
-                {t.hero.tagline}
-              </p>
-            </FadeIn>
+            <KineticText
+              as="p"
+              mode="blur"
+              immediate
+              delay={0.22}
+              stagger={0.035}
+              text={t.hero.tagline}
+              className="max-w-xl text-[15.5px] sm:text-[17px] text-[var(--text-subtle)] leading-relaxed"
+            />
 
             <FadeIn delay={0.18}>
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-[var(--text-subtle)]">
@@ -141,7 +185,7 @@ export default function Hero({ t, onNotify }) {
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex items-center gap-1.5 font-mono text-[11.5px] text-[var(--text-subtle)] hover:text-[var(--brand-blue)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-subtle)] hover:text-[var(--brand-blue)] transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <Check size={12} className="text-[var(--brand-blue)]" />
@@ -160,18 +204,10 @@ export default function Hero({ t, onNotify }) {
             </FadeIn>
           </div>
 
-          {/* 3D Tactile Workspace Illustration with Subtle Scroll Depth */}
+          {/* Autonomous Live-Typing 3D Developer Scene */}
           <FadeIn delay={0.1} variant="pop" className="lg:col-span-5">
             <motion.div style={{ y: heroArtY, scale: heroArtScale }}>
-              <Tilt3D maxTilt={5.5} className="max-w-sm mx-auto lg:max-w-none">
-                <div className="rounded-[28px] overflow-hidden border border-[var(--bar-cream-border)] bg-[var(--bar-cream)] shadow-sm">
-                  <img
-                    src="/illustrations/hero-workspace-3d.jpg"
-                    alt="3D Full-Stack Developer Workspace Illustration"
-                    className="w-full aspect-square object-cover block"
-                  />
-                </div>
-              </Tilt3D>
+              <DeveloperTypingScene />
             </motion.div>
           </FadeIn>
         </div>

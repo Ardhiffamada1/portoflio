@@ -10,6 +10,8 @@ import {
 } from "lucide-react";
 import FadeIn from "./FadeIn";
 import Tilt3D from "./Tilt3D";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 const NOTE_ICONS = {
   radio: Radio,
@@ -28,21 +30,29 @@ export default function EngineeringNotes({ t, onOpenProject }) {
   if (!notes) return null;
 
   return (
-    <section
-      id="notes"
-      className="py-16 sm:py-24 border-t border-[var(--border-main)]"
-    >
+    <section id="notes" className="py-16 sm:py-24">
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-12 sm:mb-16 -mt-16 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-10">
         {/* Header with matching 3D Architecture Illustration */}
         <FadeIn variant="clip">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-xl">
-              <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[var(--text-main)]">
-                {notes.title}
-              </h2>
-              <p className="text-sm sm:text-[15px] text-[var(--text-subtle)] leading-relaxed">
-                {notes.subtitle}
-              </p>
+              <KineticText
+                as="h2"
+                mode="clip"
+                text={notes.title}
+                className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] leading-[1.1] text-[var(--text-main)]"
+              />
+              <KineticText
+                as="p"
+                mode="blur"
+                delay={0.08}
+                stagger={0.03}
+                text={notes.subtitle}
+                className="text-sm sm:text-[15px] text-[var(--text-subtle)] leading-relaxed"
+              />
             </div>
 
             <Tilt3D maxTilt={5} className="w-24 sm:w-28 shrink-0">
@@ -66,8 +76,8 @@ export default function EngineeringNotes({ t, onOpenProject }) {
             return (
               <FadeIn key={item.id} delay={idx * 0.08} variant="pop">
                 <motion.article
-                  whileHover={{ y: -2 }}
-                  transition={{ duration: 0.2 }}
+                  whileHover={{ y: -3 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 25 }}
                   className="editorial-card rounded-3xl overflow-hidden h-full flex flex-col justify-between"
                 >
                   <div>

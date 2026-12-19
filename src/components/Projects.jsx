@@ -3,6 +3,9 @@ import { ArrowUpRight, ArrowRight, Globe } from "lucide-react";
 import FadeIn from "./FadeIn";
 import ProjectPreview from "./ProjectPreview";
 import TechLogo from "./TechLogo";
+import ScrollDepthCard from "./ScrollDepthCard";
+import HairlineDraw from "./HairlineDraw";
+import KineticText from "./KineticText";
 
 const TONE_STRIP = {
   mint: "tone-mint",
@@ -27,7 +30,7 @@ function WideProjectCard({
         <span className="text-xs font-semibold text-[var(--text-main)]">
           {project.category || project.subtitle}
         </span>
-        <span className="text-xs font-mono text-[var(--text-muted)]">
+        <span className="text-xs font-medium text-[var(--text-muted)]">
           {project.year}
         </span>
       </div>
@@ -63,7 +66,7 @@ function WideProjectCard({
           {project.description}
         </p>
 
-        <p className="text-xs font-mono text-[var(--text-muted)] leading-relaxed pt-1">
+        <p className="text-xs font-medium text-[var(--text-muted)] leading-relaxed pt-1">
           {project.techStack.slice(0, 8).join(" · ")}
           {project.techStack.length > 8
             ? ` · +${project.techStack.length - 8}`
@@ -132,46 +135,53 @@ export default function Projects({ t, onOpenProject }) {
   return (
     <section
       id="projects"
-      className="py-18 sm:py-24 bg-[var(--bg-band)] border-t border-[var(--border-main)]"
+      className="py-18 sm:py-24 bg-[var(--bg-band)]"
     >
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 mb-14 sm:mb-18 -mt-18 sm:-mt-24">
+        <HairlineDraw />
+      </div>
       <div className="max-w-5xl mx-auto px-5 sm:px-6 space-y-6">
         <FadeIn variant="clip">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-end mb-8 sm:mb-10">
             <div className="md:col-span-5">
-              <h2 className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]">
-                {t.projects.title}
-              </h2>
+              <KineticText
+                as="h2"
+                mode="clip"
+                text={t.projects.title}
+                className="text-[28px] sm:text-[36px] font-extrabold tracking-[-0.03em] text-[var(--text-main)]"
+              />
             </div>
             <div className="md:col-span-7 md:text-right">
-              <p className="text-sm sm:text-[15px] text-[var(--text-subtle)] leading-relaxed">
-                {t.projects.subtitle}
-              </p>
+              <KineticText
+                as="p"
+                mode="blur"
+                delay={0.08}
+                stagger={0.03}
+                text={t.projects.subtitle}
+                className="text-sm sm:text-[15px] text-[var(--text-subtle)] leading-relaxed"
+              />
             </div>
           </div>
         </FadeIn>
 
-        {/* Row 1: Wide Spotlight Card */}
+        {/* Row 1: Wide Spotlight Card (Scroll-Driven Depth) */}
         {firstProject && (
-          <FadeIn delay={0.04} variant="pop">
+          <ScrollDepthCard>
             <WideProjectCard
               project={firstProject}
               t={t}
               onOpenUseCase={onOpenProject}
             />
-          </FadeIn>
+          </ScrollDepthCard>
         )}
 
-        {/* Row 2: Generous 2-Column Pair */}
+        {/* Row 2: Generous 2-Column Pair (Scroll-Driven Depth) */}
         {pairProjects.length > 0 && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {pairProjects.map((project, index) => {
               const tone = project.tone || (index === 0 ? "apricot" : "mist");
               return (
-                <FadeIn
-                  key={project.id}
-                  delay={(index + 1) * 0.06}
-                  variant={index % 2 === 0 ? "slideRight" : "slideLeft"}
-                >
+                <ScrollDepthCard key={project.id} className="h-full">
                   <motion.article
                     whileHover={{ y: -2 }}
                     transition={{ duration: 0.2 }}
@@ -185,7 +195,7 @@ export default function Projects({ t, onOpenProject }) {
                           <span className="text-xs font-semibold text-[var(--text-main)]">
                             {project.category || project.subtitle}
                           </span>
-                          <span className="text-xs font-mono text-[var(--text-muted)]">
+                          <span className="text-xs font-medium text-[var(--text-muted)]">
                             {project.year}
                           </span>
                         </div>
@@ -214,7 +224,7 @@ export default function Projects({ t, onOpenProject }) {
                           {project.description}
                         </p>
 
-                        <p className="text-xs font-mono text-[var(--text-muted)] leading-relaxed pt-1">
+                        <p className="text-xs font-medium text-[var(--text-muted)] leading-relaxed pt-1">
                           {project.techStack.join(" · ")}
                         </p>
                       </div>
@@ -263,22 +273,22 @@ export default function Projects({ t, onOpenProject }) {
                       )}
                     </div>
                   </motion.article>
-                </FadeIn>
+                </ScrollDepthCard>
               );
             })}
           </div>
         )}
 
-        {/* Row 3: Wide Reversed Card */}
+        {/* Row 3: Wide Reversed Card (Scroll-Driven Depth) */}
         {tailProjects.map((project) => (
-          <FadeIn key={project.id} delay={0.06} variant="pop">
+          <ScrollDepthCard key={project.id}>
             <WideProjectCard
               project={project}
               t={t}
               onOpenUseCase={onOpenProject}
               reverse
             />
-          </FadeIn>
+          </ScrollDepthCard>
         ))}
       </div>
     </section>

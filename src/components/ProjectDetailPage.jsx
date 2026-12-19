@@ -23,20 +23,16 @@ import {
   ArrowLeftRight,
   Activity,
   FileBarChart,
-  ChefHat,
-  ShieldCheck,
-  Video,
-  CreditCard,
-  Monitor,
-  Server,
-  Database,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { projectUseCases } from "../data/projectUseCases";
 import ProjectPreview from "./ProjectPreview";
+import UseCaseInteractiveDiagram from "./UseCaseInteractiveDiagram";
+import KineticText from "./KineticText";
 import FadeIn from "./FadeIn";
 import Footer from "./Footer";
 import TechLogo from "./TechLogo";
+import { transitionTheme } from "../utils/themeTransition";
 
 const TONE_MAP = {
   mint: "tone-mint",
@@ -61,22 +57,6 @@ const STEP_ICONS = {
   transfer: ArrowLeftRight,
   activity: Activity,
   report: FileBarChart,
-};
-
-const ACTOR_ICONS = {
-  cashier: CreditCard,
-  kitchen: ChefHat,
-  user: User,
-  admin: ShieldCheck,
-  store: Store,
-  video: Video,
-  box: Package,
-};
-
-const LAYER_ICONS = {
-  client: Monitor,
-  backend: Server,
-  data: Database,
 };
 
 const TECH_LOGO_MAP = {
@@ -146,7 +126,9 @@ export default function ProjectDetailPage({
 
             <button
               type="button"
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+              onClick={(e) =>
+                transitionTheme(theme === "dark" ? "light" : "dark", setTheme, e)
+              }
               className="p-2 rounded-xl border border-[var(--border-main)] bg-[var(--bg-elevated)] text-[var(--text-subtle)] hover:text-[var(--text-main)] transition-colors cursor-pointer"
               aria-label="Toggle theme"
             >
@@ -173,14 +155,18 @@ export default function ProjectDetailPage({
         {/* Hero Overview + Interactive Preview */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           <FadeIn className="lg:col-span-6 space-y-5">
-            <p className="text-xs font-mono font-semibold text-[var(--brand-blue)]">
+            <p className="text-xs font-semibold text-[var(--brand-blue)]">
               {[project.category, project.year].filter(Boolean).join(" · ")}
             </p>
 
             <div className="space-y-1.5">
-              <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-[var(--text-main)]">
-                {project.title}
-              </h1>
+              <KineticText
+                as="h1"
+                mode="clip"
+                immediate
+                text={project.title}
+                className="text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] leading-[1.08] text-[var(--text-main)]"
+              />
               {project.subtitle && (
                 <p className="text-sm sm:text-base font-semibold text-[var(--brand-violet)]">
                   {project.subtitle}
@@ -319,93 +305,20 @@ export default function ProjectDetailPage({
           </section>
         )}
 
-        {/* User Roles (Actors) + Visual System Architecture */}
+        {/* Interactive User Roles (Actors) + Animated System Architecture */}
         {detail && (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-8 border-t border-[var(--border-main)]">
-            {/* Actors */}
-            <FadeIn className="lg:col-span-5 space-y-4">
-              <h2 className="text-xl font-extrabold tracking-tight text-[var(--text-main)]">
-                {uc.actorsTitle}
-              </h2>
+          <section className="space-y-6 pt-8 border-t border-[var(--border-main)]">
+            <UseCaseInteractiveDiagram
+              actors={detail.actors}
+              architecture={detail.architecture}
+              actorsTitle={uc.actorsTitle}
+              archTitle={uc.archTitle}
+              isID={lang === "ID"}
+              projectId={project.id}
+            />
 
-              <div className="space-y-3">
-                {detail.actors.map((actor) => {
-                  const ActorIcon = ACTOR_ICONS[actor.icon] || User;
-                  return (
-                    <div
-                      key={actor.role}
-                      className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-4 flex items-start gap-3.5"
-                    >
-                      <span className="w-9 h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-main)] flex items-center justify-center text-[var(--brand-blue)] shrink-0">
-                        <ActorIcon size={16} />
-                      </span>
-                      <div className="space-y-1.5 min-w-0">
-                        <h3 className="text-sm font-bold text-[var(--text-main)]">
-                          {actor.role}
-                        </h3>
-                        <div className="flex flex-wrap gap-1.5">
-                          {actor.tasks.map((task) => (
-                            <span
-                              key={task}
-                              className="px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[11px] font-medium text-[var(--text-subtle)]"
-                            >
-                              {task}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </FadeIn>
-
-            {/* Architecture + HD Tech Logos */}
-            <FadeIn delay={0.08} className="lg:col-span-7 space-y-5">
-              <div className="rounded-3xl tone-mist p-6 space-y-4">
-                <h2 className="text-xl font-extrabold tracking-tight text-[var(--text-main)]">
-                  {uc.archTitle}
-                </h2>
-                <div className="flex flex-col gap-2.5">
-                  {detail.architecture.map((node, nIdx, arr) => {
-                    const LayerIcon = LAYER_ICONS[node.layer] || Server;
-                    return (
-                      <div key={node.label} className="space-y-2.5">
-                        <div className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-main)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                          <div className="flex items-center gap-2.5 shrink-0">
-                            <span className="w-8 h-8 rounded-lg bg-[var(--bg-elevated)] flex items-center justify-center text-[var(--brand-blue)]">
-                              <LayerIcon size={15} />
-                            </span>
-                            <span className="text-xs font-bold text-[var(--text-main)]">
-                              {node.label}
-                            </span>
-                          </div>
-                          <div className="flex flex-wrap gap-1.5">
-                            {node.chips.map((chip) => (
-                              <span
-                                key={chip}
-                                className="px-2.5 py-1 rounded-full bg-[var(--bg-elevated)] text-[11px] font-medium text-[var(--text-subtle)]"
-                              >
-                                {chip}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
-                        {nIdx < arr.length - 1 && (
-                          <div className="flex justify-center">
-                            <ArrowRight
-                              size={14}
-                              className="rotate-90 text-[var(--text-muted)]"
-                            />
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Stack with Official HD Logos */}
+            {/* Stack with Official HD Logos */}
+            <FadeIn delay={0.06}>
               <div className="editorial-card rounded-3xl p-5 sm:p-6 space-y-3.5">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-[var(--text-muted)]">
                   {uc.stackTitle}
@@ -456,7 +369,7 @@ export default function ProjectDetailPage({
                   onClick={() => onSelectProject(item.id)}
                   className="editorial-card text-left rounded-2xl p-5 space-y-2 cursor-pointer"
                 >
-                  <span className="block text-[11px] font-mono text-[var(--text-muted)]">
+                  <span className="block text-[11px] font-medium text-[var(--text-muted)]">
                     {item.category} · {item.year}
                   </span>
                   <h3 className="text-base font-bold text-[var(--text-main)]">
@@ -476,7 +389,7 @@ export default function ProjectDetailPage({
         )}
       </main>
 
-      <Footer />
+      <Footer lang={lang} showNavLinks={false} />
     </div>
   );
 }
